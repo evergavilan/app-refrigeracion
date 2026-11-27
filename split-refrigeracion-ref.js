@@ -40,7 +40,7 @@ Alta y baja presión HVAC
 <section class="references-card">
 
 <img
-src="split-circuito.png"
+src="split-circuito.webp"
 alt="Circuito Split"
 style="
 width:100%;

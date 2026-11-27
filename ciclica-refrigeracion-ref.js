@@ -40,7 +40,7 @@ Así viaja el refrigerante
 <section class="references-card">
 
 <img
-src="ciclica-circuito.png"
+src="ciclica-circuito.webp"
 alt="Circuito Cíclica"
 style="
 width:100%;

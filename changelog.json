@@ -1,9 +1,233 @@
 {
-  "actual": "1.9.1",
+  "actual": "1.9.13",
   "versiones": [
     {
+      "version": "1.9.13",
+      "fecha": "11/11/2026",
+      "titulo": "Conversor de potencia: W, frigorías, BTU y TR",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "En Calculadora → Conversor, nueva tarjeta de potencia: ingresás W, frigorías/h, BTU/h o TR y ves todas las equivalencias."
+        }
+      ]
+    },
+    {
+      "version": "1.9.12",
+      "fecha": "11/11/2026",
+      "titulo": "Ley del +30: referencia de succión en frío por gas",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Ingresás el refrigerante, la temperatura ambiente y la presión de succión. La app calcula la succión de referencia con la fórmula de cada gas y dice si está correcta, baja o alta."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Muestra la temperatura de evaporación que implica cada referencia."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "R134a y R404A no dan veredicto: sus fórmulas implican evaporaciones que no corresponden a un split en frío."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Solo modo frío: la pantalla lo aclara. Confirmar siempre con SH y SC."
+        }
+      ]
+    },
+    {
+      "version": "1.9.11",
+      "fecha": "11/11/2026",
+      "titulo": "Ley del +30: misma pantalla, presiones corregidas",
+      "cambios": [
+        {
+          "tipo": "correccion",
+          "texto": "Las presiones de la Ley del +30 se calculan con la tabla del gas: alta = saturación a temperatura ambiente + 17 °C (≈ +30 °F). Ej.: R410A a 30 °C da 400 psi (antes mostraba 120)."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "El diagnóstico ya no dice 'agregar refrigerante' directo: primero busca fuga y confirma con SC."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Se mantiene la pantalla de siempre: gas, temperatura ambiente, PSI alta medida y tabla de referencia."
+        }
+      ]
+    },
+    {
+      "version": "1.9.10",
+      "fecha": "11/11/2026",
+      "titulo": "Ley del +30: vuelve la forma simple",
+      "cambios": [
+        {
+          "tipo": "mejora",
+          "texto": "La Ley del +30 vuelve a ser simple: ingresás temperatura ambiente, la presión medida y el gas. Elegís si la presión es de alta o de succión."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Los cálculos siguen corregidos: la alta es la saturación del gas a ambiente + 17 °C (≈ +30 °F). Los valores de evaporación y condensación quedan en Ajustes."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "Se quitó el diagnóstico combinado de alta y succión de esta pantalla."
+        }
+      ]
+    },
+    {
+      "version": "1.9.9",
+      "fecha": "11/11/2026",
+      "titulo": "Ley del +30 corregida",
+      "cambios": [
+        {
+          "tipo": "correccion",
+          "texto": "La Ley del +30 estaba mal: daba presiones de alta del orden de un tercio de las reales. Ahora la alta se calcula como saturación del gas a la temperatura ambiente más 17 °C (≈ +30 °F), con las tablas del gas."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Diagnóstico combinando presión de alta y de succión: falta gas, restricción, sobrecarga, condensador, compresor o succión con evaporador. Muestra la temperatura de evaporación que indica la succión."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Si el diagnóstico indica falta de gas, un botón lleva a Gases para decidir si conviene recargar o recuperar."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Guía del Mentor para la Ley del +30."
+        }
+      ]
+    },
+    {
+      "version": "1.9.8",
+      "fecha": "11/11/2026",
+      "titulo": "Gases: estimar la pérdida con la presión de reposo",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "En Gases podés ingresar la temperatura ambiente y la presión de reposo (equipo apagado 30 min o más). La app compara con la presión de saturación del gas y estima si hay pérdida y de qué tamaño, y después da el consejo de recargar o recuperar."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "Al estimar, el campo de contaminación ya no arrastra la respuesta de una estimación anterior."
+        }
+      ]
+    },
+    {
+      "version": "1.9.7",
+      "fecha": "11/11/2026",
+      "titulo": "Gases: ¿recargar o recuperar y cargar desde cero?",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "En Gases hay una herramienta que te dice si podés recargar, si conviene recuperar y cargar desde cero, o si primero hay que reparar la fuga o descartar el gas. Considera si el gas es puro, casi azeotrópico o zeotrópico."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Cada gas indica su tipo de mezcla: R410A casi azeotrópico; R404A, R448A y R422D zeotrópicos; el resto puros."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Aviso de R22: no hay gas nuevo, solo reciclado certificado."
+        }
+      ]
+    },
+    {
+      "version": "1.9.6",
+      "fecha": "11/11/2026",
+      "titulo": "El Mentor acompaña cada pestaña",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Al cambiar de pestaña o subpestaña dentro de una herramienta, el Mentor cambia su guía para lo que estás viendo (por ejemplo: Amperaje en heladeras, SH y SC juntos, Resistencias de deshielo en No Frost, Relé: fallas más comunes)."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "Corregido: la guía de Resistencias y Relés ya no aparece mezclada con la de otra subpestaña."
+        }
+      ]
+    },
+    {
+      "version": "1.9.5",
+      "fecha": "09/11/2026",
+      "titulo": "El Mentor guía cada herramienta",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Cada calculadora ahora abre con una guía del Mentor: qué hacer antes de medir y cómo leer el resultado (amperaje, capacitor, SH/SC, presión-temperatura, vacío, temperaturas, NTC, relés, resistencias, cañería, gases, BTU y calculadora)."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "El Mentor se presenta como técnico con más de 20 años de experiencia, en todos los textos."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "Corregido: al abrir Funciones Técnicas la guía podía desaparecer al cargar la pantalla."
+        }
+      ]
+    },
+    {
+      "version": "1.9.4",
+      "fecha": "09/11/2026",
+      "titulo": "Revisión general: estabilidad, imágenes y PWA",
+      "cambios": [
+        {
+          "tipo": "correccion",
+          "texto": "La app pesa mucho menos: los diagramas y el logo pasaron a WebP (de ~11 MB a ~0,5 MB), así que carga más rápido y gasta menos datos."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "Íconos de la app instalable (PWA) en su tamaño correcto (192 y 512 px)."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "Se eliminaron archivos sobrantes del proyecto (stubs vacíos, herramienta de pruebas y un módulo de heladera duplicado sin uso)."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "Sin conexión, ahora también se puede generar PDF (la librería queda guardada en caché)."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Se corrigió la versión instalada en Novedades y se quitaron fechas de marcador en versiones anteriores."
+        }
+      ]
+    },
+    {
+      "version": "1.9.3",
+      "fecha": "31/10/2026",
+      "titulo": "SH / SC unificados",
+      "cambios": [
+        {
+          "tipo": "correccion",
+          "texto": "Se corrigió el error en el cálculo de SH, SC y Combinado."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Un solo cálculo de SH/SC para todas las pantallas y el diagnóstico de Split."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Si la presión está fuera de la tabla (-40 a 60 °C) la app avisa en lugar de inventar un valor."
+        }
+      ]
+    },
+    {
+      "version": "1.9.2",
+      "fecha": "31/10/2026",
+      "titulo": "Tablas P/T corregidas y Ley del +30",
+      "cambios": [
+        {
+          "tipo": "correccion",
+          "texto": "Tablas de presión-temperatura corregidas para R22, R134a y R410A."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Ley del +30 integrada como herramienta y botón en el inicio."
+        }
+      ]
+    },
+    {
       "version": "1.9.1",
-      "fecha": "2024-XX-XX",
+      "fecha": "",
       "titulo": "Precios de referencia de la Cámara Argentina de Refrigeración",
       "cambios": [
         {
@@ -14,7 +238,7 @@
     },
     {
       "version": "1.9.0",
-      "fecha": "2024-XX-XX",
+      "fecha": "",
       "titulo": "Correcciones críticas y nueva identidad visual",
       "cambios": [
         {
@@ -73,7 +297,7 @@
     },
     {
       "version": "1.8.0",
-      "fecha": "2024-XX-XX",
+      "fecha": "",
       "titulo": "Mejoras en diagnósticos y nuevas herramientas",
       "cambios": [
         {
@@ -132,7 +356,7 @@
     },
     {
       "version": "1.7.0",
-      "fecha": "2024-XX-XX",
+      "fecha": "",
       "titulo": "Integración SH/SC en diagnósticos",
       "cambios": [
         {
@@ -151,7 +375,7 @@
     },
     {
       "version": "1.6.0",
-      "fecha": "2024-XX-XX",
+      "fecha": "",
       "titulo": "Funciones Técnicas ampliadas",
       "cambios": [
         {

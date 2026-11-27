@@ -1,7 +1,7 @@
 {
   "personaje": {
     "nombre": "El Mentor",
-    "descripcion": "Técnico HVAC con 25 años de experiencia en Argentina. Directo, sin vueltas, habla como se habla en el taller."
+    "descripcion": "Técnico HVAC con más de 20 años de experiencia en Argentina. Directo, sin vueltas, habla como se habla en el taller."
   },
   "frases": {
     "split": {
@@ -471,6 +471,377 @@
         "consejo_rapido": "Tocá el compresor y la succión — te dan más info que muchos instrumentos.",
         "error_comun": "Cargar gas sin buscar la fuga primero."
       }
+    }
+  },
+  "guias": {
+    "shsc": {
+      "titulo": "SH y SC: cómo medirlos",
+      "antes_de_medir": [
+        "Conectá el manómetro con el equipo funcionando de forma estable: esperá 10 a 15 minutos antes de tomar lecturas.",
+        "SH: termómetro en la línea de succión, a unos 15 cm del compresor, aislado del aire con cinta y aislante.",
+        "SC: termómetro en la línea de líquido, a la salida del condensador, con el mismo cuidado de aislamiento.",
+        "Anotá el gas exacto. La presión se convierte en temperatura según el gas: con el gas equivocado el resultado está mal aunque la cuenta sea perfecta."
+      ],
+      "como_leer": [
+        "SH (sobrecalentamiento) = temperatura de succión menos temperatura de saturación de baja. Referencia habitual: 5 a 12 °C en equipos con válvula de expansión termostática. Confirmalo con la ficha del fabricante.",
+        "SC (subenfriamiento) = temperatura de saturación de alta menos temperatura de líquido. Referencia habitual: 3 a 8 °C.",
+        "SH alto: suele faltar refrigerante o hay restricción en el evaporador o el filtro. SH bajo: puede haber exceso de gas o retorno de líquido al compresor. Nunca cargues gas solo por un número: confirmalo con el otro dato.",
+        "Si el PSI parece bien pero el SH o el SC están fuera de rango, el PSI no alcanza. El SH y el SC son los que dicen la verdad del sistema."
+      ]
+    },
+    "pt": {
+      "titulo": "Presión-temperatura: cómo leer la tabla",
+      "antes_de_medir": [
+        "Identificá el gas del equipo en la placa o la etiqueta del compresor antes de consultar la tabla.",
+        "Medí con el equipo en el mismo estado en que lo vas a evaluar: funcionando, no recién apagado.",
+        "Verificá que el manómetro marque cero sin presión antes de conectarlo."
+      ],
+      "como_leer": [
+        "La tabla dice a qué temperatura hierve el gas a cada presión. Esa temperatura es la de saturación, la base del cálculo de SH y SC.",
+        "La tabla usa presión manométrica (psig). Si tu lectura es absoluta (psia), restá 14,7 antes de consultar.",
+        "Un gas mezcla como R410A se evalúa con su propia tabla. No uses la de otro gas aunque la presión parezca similar."
+      ]
+    },
+    "vacio": {
+      "titulo": "Vacío y deshidratación",
+      "antes_de_medir": [
+        "Usá vacuómetro digital o de micrones. El manómetro común no ve el vacío final.",
+        "Revisá que el equipo no tenga fugas antes de hacer vacío: una fuga impide llegar al valor objetivo.",
+        "Conectá la bomba con mangueras cortas y de diámetro adecuado, por la línea más amplia."
+      ],
+      "como_leer": [
+        "Objetivo habitual: por debajo de 500 micrones. Muchos técnicos buscan 300 o menos en equipos de calidad.",
+        "Si la presión sube y se estabiliza, hay humedad o restos de agua. Si sube sin parar, hay fuga.",
+        "Para confirmar: cerrá la válvula del vacuómetro, esperá 10 a 15 minutos y controlá que no suba."
+      ]
+    },
+    "capacitor": {
+      "titulo": "Capacitor: cómo medirlo",
+      "antes_de_medir": [
+        "Desconectá la alimentación del equipo y verificá con el tester que no haya tensión.",
+        "Descargá el capacitor con una resistencia o un destornillador aislado entre sus terminales. Nunca toques los dos terminales con las manos: la descarga puede ser fuerte.",
+        "Anotá el valor impreso (µF) y la tensión (V) antes de medir."
+      ],
+      "como_leer": [
+        "Medí con capacímetro. Tolerancia habitual: ±5 a ±10 % según el fabricante. Fuera de esa banda, reemplazalo.",
+        "Capacitor hinchado, con aceite o con la tapa abultada: está fallado aunque el valor parezca cercano.",
+        "Reemplazá por uno de igual µF y con tensión igual o mayor. Nunca uno con tensión menor."
+      ]
+    },
+    "amp": {
+      "titulo": "Amperaje: cómo medir y comparar",
+      "antes_de_medir": [
+        "Usá pinza amperimétrica sobre un solo conductor a la vez, en el cable de alimentación del compresor.",
+        "Medí con el equipo funcionando al menos 5 minutos para que el consumo se estabilice.",
+        "Tené a mano la placa: la corriente de referencia es el RLA o FLA impreso."
+      ],
+      "como_leer": [
+        "Si el amperaje supera el RLA de forma sostenida, hay sobrecarga: condensador sucio, exceso de gas o falla eléctrica.",
+        "Amperaje bajo con un compresor que no enfría: puede haber gas insuficiente o falla interna del compresor.",
+        "Si el compresor arranca y para, o el amperaje oscila: revisá el arranque, el capacitor y la tensión de red antes de culpar al compresor."
+      ]
+    },
+    "btu": {
+      "titulo": "BTU y capacidad",
+      "antes_de_medir": [
+        "Medí los metros cuadrados, la altura del techo y la orientación de las ventanas.",
+        "Contá las personas habituales y los equipos que generan calor, como computadoras u hornos."
+      ],
+      "como_leer": [
+        "Referencia: 1 TR (tonelada de refrigeración) = 12.000 BTU/h = unos 3.517 W.",
+        "Usá el cálculo como punto de partida, no como valor exacto. Sol directo, muchas personas o muchos equipos suben la capacidad necesaria.",
+        "Un equipo sobredimensionado enfría rápido pero deshumidifica poco y hace ciclos cortos, lo que lo desgasta."
+      ]
+    },
+    "ntc": {
+      "titulo": "Sensor NTC: cómo verificarlo",
+      "antes_de_medir": [
+        "Desconectá el sensor del equipo y medí con óhmetro, sin alimentación.",
+        "Tené a mano la tabla de resistencia contra temperatura del fabricante.",
+        "Si podés, medí también con el sensor en agua con hielo (0 °C) para tener un punto de control."
+      ],
+      "como_leer": [
+        "El NTC baja su resistencia cuando sube la temperatura. Compará el valor medido con la tabla para esa temperatura.",
+        "Lectura abierta: sensor roto o cable cortado. Lectura en cero: cortocircuito.",
+        "Si el valor no coincide con la tabla, reemplazá el sensor. No intentes calibrarlo a ojo."
+      ]
+    },
+    "relay": {
+      "titulo": "Relé: cómo verificarlo",
+      "antes_de_medir": [
+        "Desconectá la alimentación y desconectá los terminales del relé antes de medir.",
+        "Identificá en el esquema o la carcasa: la bobina (dos terminales) y los contactos (el resto)."
+      ],
+      "como_leer": [
+        "Bobina: debe dar continuidad con una resistencia coherente con la especificación. Sin continuidad, la bobina está quemada.",
+        "Contactos en reposo: continuidad solo sin energía en la bobina. Con la bobina energizada deben cambiar de estado.",
+        "Contactos picados o quemados: reemplazá el relé aunque den continuidad."
+      ]
+    },
+    "resistencias": {
+      "titulo": "Resistencias calefactoras y de deshielo",
+      "antes_de_medir": [
+        "Desconectá la alimentación y descargá cualquier capacitor cercano antes de medir.",
+        "Desconectá la resistencia de sus cables para que el óhmetro no lea el circuito completo."
+      ],
+      "como_leer": [
+        "Medí con óhmetro y compará con el valor de la placa o la ficha técnica.",
+        "Lectura abierta: resistencia quemada. Lectura muy baja: cortocircuito entre espiras.",
+        "Si tenés megóhmetro, medí también la aislación a masa. Un valor bajo implica riesgo de descarga."
+      ]
+    },
+    "caneria": {
+      "titulo": "Cañería y uniones",
+      "antes_de_medir": [
+        "Usá cobre del tipo y diámetro adecuados para refrigeración, no de plomería.",
+        "Cortá a escuadra y desbarbá el caño antes de abocardar o soldar.",
+        "Al soldar, circulá nitrógeno por dentro para evitar el óxido negro en la línea."
+      ],
+      "como_leer": [
+        "Abocardado: superficie lisa, sin grietas y con el ángulo correcto.",
+        "Soldadura: color uniforme y sin escamas negras. Si hay escamas, entró oxígeno a la línea.",
+        "Antes de cargar gas, hacé prueba de presión con nitrógeno y control de fugas con detector o espuma."
+      ]
+    },
+    "gases": {
+      "titulo": "Gases refrigerantes: qué tener en cuenta",
+      "antes_de_medir": [
+        "Identificá siempre el gas en la placa o la etiqueta antes de conectar nada.",
+        "No mezcles gases. Si el equipo tiene un gas, no lo completes con otro.",
+        "Tené a mano la recuperadora y el cilindro del gas correcto."
+      ],
+      "como_leer": [
+        "R410A y R32 trabajan a presiones más altas que el R22. Usá manómetros y mangueras calificados para esa presión.",
+        "R32 se clasifica como levemente inflamable (A2L). R290 es altamente inflamable (A3): requiere ventilación y ausencia de fuentes de chispa.",
+        "Cada gas tiene su tabla P/T: usala siempre con el gas exacto."
+      ]
+    },
+    "calc": {
+      "titulo": "Calculadora: revisá los datos",
+      "antes_de_medir": [
+        "Verificá las unidades antes de calcular: psi o bar, °C o °F. El error de unidades es el más común.",
+        "Usá datos medidos en el mismo momento. No mezcles lecturas de distintos instantes."
+      ],
+      "como_leer": [
+        "Si el resultado parece raro, revisá primero los datos de entrada antes de dudar del cálculo.",
+        "Un número aislado no diagnostica. Contrastalo siempre con otro dato: SH con SC, amperaje con la placa.",
+        "Conversiones útiles: 1 bar ≈ 14,5 psi. 0 °C = 32 °F. Una diferencia de 1 °C = 1,8 °F."
+      ]
+    },
+    "temp": {
+      "titulo": "Temperaturas: cómo medir bien",
+      "antes_de_medir": [
+        "Usá termómetro de contacto con sonda, bien aislada del aire, sobre el caño limpio.",
+        "Dejá estabilizar el equipo al menos 10 minutos antes de medir.",
+        "Medí siempre en el mismo punto, para que las lecturas sean comparables."
+      ],
+      "como_leer": [
+        "Lo que importa son las diferencias de temperatura, no solo los valores absolutos.",
+        "Diferencia entre entrada y salida del evaporador (ΔT): referencia habitual de 8 a 14 °C.",
+        "Si el termómetro da un valor raro, verificalo en agua con hielo (0 °C) antes de confiar en él."
+      ]
+    },
+    "amp.heladeras": {
+      "titulo": "Amperaje en heladeras y congeladores",
+      "antes_de_medir": [
+        "Medí en el cable de alimentación del compresor con el gabinete en marcha, no recién arrancado.",
+        "Tomá la lectura cuando el compresor lleve varios minutos funcionando, con la puerta cerrada.",
+        "Comparala con el RLA de la placa del compresor o del gabinete."
+      ],
+      "como_leer": [
+        "El amperaje de arranque es muy alto pero dura un instante. No lo confundas con el de marcha: la referencia es la corriente en régimen.",
+        "Si el consumo supera el RLA de forma sostenida, revisá el condensador sucio, la puerta que no cierra o el exceso de gas.",
+        "Consumo bajo y el gabinete no enfría: puede faltar gas o el compresor tener falla interna. Confirmalo con presiones antes de decidir."
+      ]
+    },
+    "capacitor.heladeras": {
+      "titulo": "Capacitor y relé de arranque en heladeras",
+      "antes_de_medir": [
+        "Desconectá el gabinete y descargá el capacitor antes de tocarlo.",
+        "Identificá si el compresor usa relé de arranque PTC (cerámico) además del capacitor.",
+        "Anotá el µF y la tensión del capacitor, y la referencia del relé de arranque."
+      ],
+      "como_leer": [
+        "Capacímetro: tolerancia habitual de ±10 %. Por debajo de eso, reemplazalo.",
+        "El relé PTC debe estar frío para arrancar. Si está caliente y el compresor no arranca, esperá a que se enfríe.",
+        "PTC que no se enfría o que da lecturas inestables en frío: reemplazalo. Verificalo siempre con el gabinete desconectado."
+      ]
+    },
+    "temp.heladeras": {
+      "titulo": "Temperatura interior de heladeras",
+      "antes_de_medir": [
+        "Medí en el centro del compartimento, sin tocar paredes ni el evaporador.",
+        "Esperá al menos 30 minutos con la puerta cerrada para que el equipo estabilice.",
+        "Usá termómetro de sonda o bulbo calibrado, no solo el del panel del equipo."
+      ],
+      "como_leer": [
+        "Refrigerador: referencia habitual de 2 a 5 °C. Por encima de 5 °C, los alimentos pierden seguridad.",
+        "Congelador: debe estar en -18 °C o menos.",
+        "Si el refrigerador está fuera de rango, revisá primero que la puerta cierre bien y la temperatura del ambiente, antes de tocar el gas."
+      ]
+    },
+    "shsc.sc": {
+      "titulo": "Subenfriamiento (SC): cómo medirlo",
+      "antes_de_medir": [
+        "Medí la presión de alta con el equipo funcionando de forma estable, al menos 10 a 15 minutos.",
+        "Tomá la temperatura de líquido a la salida del condensador, aislada del aire.",
+        "Confirmá el gas exacto: la presión se convierte en temperatura según el gas."
+      ],
+      "como_leer": [
+        "SC = temperatura de saturación de alta menos temperatura de líquido. Referencia habitual: 3 a 8 °C.",
+        "SC bajo: suele faltar gas, aunque también puede haber demasiado flujo de aire en el condensador. Revisá fugas antes de cargar.",
+        "SC alto: suele haber exceso de gas, o un condensador sucio o con el ventilador parado."
+      ]
+    },
+    "shsc.combinado": {
+      "titulo": "SH y SC juntos: cómo leer el cuadro",
+      "antes_de_medir": [
+        "Medí SH y SC en el mismo momento. Medidos en momentos distintos, el cuadro no sirve.",
+        "Tené el gas correcto y el termómetro bien aislado en ambas líneas."
+      ],
+      "como_leer": [
+        "SH alto y SC bajo: suele haber carga insuficiente. Buscá fugas.",
+        "SH bajo y SC alto: suele haber exceso de gas o condensador con poco flujo de aire.",
+        "SH y SC dentro de rango: el sistema está bien cargado, aunque el PSI parezca raro."
+      ]
+    },
+    "resistencias.ciclica": {
+      "titulo": "Resistencias de deshielo en heladeras cíclicas",
+      "antes_de_medir": [
+        "Desconectá la alimentación y dejá enfriar la resistencia antes de medir.",
+        "Desconectá la resistencia de sus cables para que el óhmetro lea solo la resistencia.",
+        "Tomá los Watts de la placa del equipo."
+      ],
+      "como_leer": [
+        "Resistencia esperada a 220 V: R = 48.400 ÷ Watts. Compará el valor medido contra ese cálculo.",
+        "Lectura abierta: resistencia quemada. Lectura muy baja: cortocircuito entre espiras.",
+        "Si la resistencia está bien pero no calienta, revisá el bimetal y el termostato de deshielo antes de cambiarla."
+      ]
+    },
+    "resistencias.nofrost": {
+      "titulo": "Resistencias de deshielo en No Frost",
+      "antes_de_medir": [
+        "Desconectá la alimentación y medí con la resistencia fría.",
+        "Identificá cuál resistencia es la del evaporador y cuál la del desagüe, si el equipo tiene ambas.",
+        "Anotá los Watts de la placa."
+      ],
+      "como_leer": [
+        "Medí en Ω y compará con R = 48.400 ÷ Watts.",
+        "Si el valor es correcto pero el evaporador sigue congelado, el problema está en el ciclo de deshielo: bimetal, temporizador o sonda.",
+        "En No Frost el hielo puede ser la causa y no la consecuencia: el ventilador puede estar detenido por el hielo, no por el motor."
+      ]
+    },
+    "resistencias.comercial": {
+      "titulo": "Resistencias de deshielo en comercial",
+      "antes_de_medir": [
+        "Desconectá la alimentación y dejá que el evaporador llegue a temperatura ambiente.",
+        "Medí con óhmetro, con la resistencia desconectada del circuito.",
+        "Anotá los Watts y el voltaje de la placa del equipo."
+      ],
+      "como_leer": [
+        "Los equipos comerciales deshielan con más frecuencia: una resistencia fallada afecta mucho más la temperatura.",
+        "Compará con R = 48.400 ÷ Watts a 220 V. Si el voltaje es otro, recalculá con V² ÷ P.",
+        "Lectura abierta: resistencia quemada. Revisá también el termostato y la temperatura de corte antes de reemplazar."
+      ]
+    },
+    "resistencias.bimetal": {
+      "titulo": "Bimetal de deshielo",
+      "antes_de_medir": [
+        "Desconectá la alimentación y medí el bimetal sin tensión.",
+        "Tomá la temperatura del evaporador como dato de referencia.",
+        "El bimetal debe tener buen contacto térmico con el evaporador: revisá que no esté suelto."
+      ],
+      "como_leer": [
+        "Con el bimetal frío debe dar continuidad (contactos cerrados).",
+        "Si está abierto en frío, el deshielo no se activa: reemplazalo.",
+        "Bimetal cerrado con el evaporador caliente: revisá también el termostato, porque puede no estar cortando."
+      ]
+    },
+    "relay.fallas": {
+      "titulo": "Relé: fallas más comunes",
+      "antes_de_medir": [
+        "Antes de cambiar el relé, confirmá que la falla está en él y no en la alimentación ni en el capacitor.",
+        "Medí tensión de entrada y de salida con el equipo en marcha, cuando sea seguro hacerlo."
+      ],
+      "como_leer": [
+        "Contactos picados o quemados: producen arranques intermitentes o un compresor que no arranca.",
+        "Bobina abierta: el relé no conmuta aunque reciba tensión.",
+        "Relé que pega y no suelta: el compresor no para. Reemplazalo por uno con la misma especificación."
+      ]
+    },
+    "relay.verif": {
+      "titulo": "Relé: verificación paso a paso",
+      "antes_de_medir": [
+        "Desenergizá el equipo y desconectá el relé.",
+        "Identificá bobina y contactos con el esquema o la carcasa.",
+        "Tené el óhmetro en escala de continuidad o resistencia."
+      ],
+      "como_leer": [
+        "Bobina: debe dar continuidad, con una resistencia coherente con la especificación.",
+        "Contactos sin energía en la bobina: continuidad solo cuando el relé está en reposo.",
+        "Con la bobina energizada de forma controlada, los contactos deben cambiar de estado. Si no cambian, el relé está fallado aunque la bobina tenga continuidad."
+      ]
+    },
+    "calc.cargagas": {
+      "titulo": "Carga de gas: cómo calcularla",
+      "antes_de_medir": [
+        "Tené la carga de fábrica del equipo (placa o manual) y la longitud de cañería instalada, si el cálculo lo requiere.",
+        "Usá balanza digital para pesar lo que agregás, no solo estimaciones."
+      ],
+      "como_leer": [
+        "Cuando agregás cañería, la carga suele aumentar. Usá el dato que indica el fabricante, no un número de memoria.",
+        "No cargues solo por presión: confirmá con SH y SC al final.",
+        "Anotá lo que cargaste y el gas usado en la ficha del equipo."
+      ]
+    },
+    "calc.resistencia": {
+      "titulo": "Resistencia de calefacción: cálculo",
+      "antes_de_medir": [
+        "Tené los Watts de la resistencia, de la placa.",
+        "Usá 220 V para equipos de red argentina, salvo que la placa indique otra tensión."
+      ],
+      "como_leer": [
+        "Resistencia = V² ÷ P. A 220 V: R = 48.400 ÷ Watts.",
+        "Compará el valor medido con el calculado: una diferencia grande indica falla.",
+        "Medí siempre con la resistencia fría y desconectada."
+      ]
+    },
+    "calc.conversor": {
+      "titulo": "Conversor de unidades",
+      "antes_de_medir": [
+        "Confirmá la unidad de origen antes de convertir: bar, psi, kPa, °C o °F.",
+        "Usá datos del mismo instante de medición si los vas a combinar."
+      ],
+      "como_leer": [
+        "1 bar ≈ 14,5 psi. 1 bar ≈ 100 kPa.",
+        "Para temperatura: °F = (°C × 1,8) + 32.",
+        "El error de unidades es el más común. Revisá el resultado contra un valor que ya conozcas."
+      ]
+    },
+    "calc.psi_temp": {
+      "titulo": "PSI y temperatura: cómo se relacionan",
+      "antes_de_medir": [
+        "Identificá el gas del equipo antes de consultar la tabla.",
+        "Medí con el equipo estable, para que la presión y la temperatura correspondan al mismo punto."
+      ],
+      "como_leer": [
+        "Cada gas tiene su propia curva: a la misma presión, la temperatura de saturación cambia según el gas.",
+        "Si sube la temperatura ambiente, sube la presión del sistema. Por eso conviene comparar siempre en condiciones parecidas.",
+        "Para SH y SC usá esta tabla con el gas exacto. Con el gas equivocado, el cálculo sale mal."
+      ]
+    },
+    "mas30": {
+      "titulo": "Ley del +30: referencia de succión en frío",
+      "antes_de_medir": [
+        "Modo frío, equipo en régimen 15 a 20 minutos, con filtro y evaporador limpios.",
+        "Presión de succión en la válvula de baja, con manómetro calibrado y el gas correcto.",
+        "Temperatura ambiente real, a la sombra y junto al condensador."
+      ],
+      "como_leer": [
+        "La fórmula por gas da una succión de referencia para esa temperatura ambiente, en frío. Equivale a una temperatura de evaporación.",
+        "Succión baja o alta: confirmá siempre con el SH antes de cargar o recuperar.",
+        "Esta referencia no sirve en calor, y no es válida para R404A ni R134a en un split."
+      ]
     }
   }
 }

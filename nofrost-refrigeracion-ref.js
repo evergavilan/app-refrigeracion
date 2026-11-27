@@ -40,7 +40,7 @@ Airflow y deshielo inteligente
 <section class="references-card">
 
 <img
-src="nofrost-circuito.png"
+src="nofrost-circuito.webp"
 alt="Circuito No Frost"
 style="
 width:100%;

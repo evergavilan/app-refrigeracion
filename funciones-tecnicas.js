@@ -57,6 +57,7 @@ const FuncionesTecnicas = {
 </div>`;
 
     this.bindEvents();
+    this.actualizarGuia();
   },
 
   renderTab(tab) {
@@ -765,6 +766,24 @@ ${this["calc_" + sub]()}
   <button class="calc-btn" id="calcConversor">Convertir</button>
   <div id="calcConversorResult"></div>
 </div>
+<div class="ft-info-badge">⚡ Potencia: W, frigorías/h, BTU/h y TR</div>
+<div class="calc-card">
+  <div class="calc-field">
+    <label class="calc-label">Valor a convertir</label>
+    <input type="number" id="calcPotValor" class="hvac-input" placeholder="ej: 2200" step="1"/>
+  </div>
+  <div class="calc-field">
+    <label class="calc-label">Unidad de entrada</label>
+    <select id="calcPotUnidad" class="hvac-select">
+      <option value="w">W (vatios)</option>
+      <option value="frig">Frigorías/h (kcal/h)</option>
+      <option value="btu">BTU/h</option>
+      <option value="tr">TR (toneladas de refrigeración)</option>
+    </select>
+  </div>
+  <button class="calc-btn" id="calcPotencia">Convertir potencia</button>
+  <div id="calcPotResult"></div>
+</div>
 <div class="calc-ref-card">
   <div class="calc-ref-title">📋 Equivalencias rápidas</div>
   <div class="calc-ref-row"><span class="calc-ref-label">1 PSI</span><span class="calc-ref-val" style="color:#00d9ff;">= 0.0689 BAR = 6.895 kPa</span></div>
@@ -1038,6 +1057,21 @@ ${d.fallas.map(f => `
   // EVENTS
   // ═══════════════════════════════════════════════
 
+  // Subpestaña que realmente se está mostrando (refleja el mismo default que cada render)
+  subEfectivo() {
+    const t = this.activeTab, s = this.activeSubTab;
+    if (["amp","capacitor","temp"].includes(t)) return s === "heladeras" ? "heladeras" : "aires";
+    if (t === "shsc") return ["sh","sc","combinado"].includes(s) ? s : "sh";
+    if (t === "calc") return ["deltat","cargagas","resistencia","conversor","psi_temp"].includes(s) ? s : "deltat";
+    if (t === "resistencias") return ["bimetal","ciclica","comercial","nofrost"].includes(s) ? s : "ciclica";
+    if (t === "relay") return ["calibracion","fallas","verif"].includes(s) ? s : "calibracion";
+    return s;
+  },
+
+  actualizarGuia() {
+    if (typeof Mentor !== "undefined") Mentor.insertarGuia(this.activeTab, this.subEfectivo());
+  },
+
   bindEvents() {
     document.getElementById("ftBack")?.addEventListener("click", () => Router.back());
 
@@ -1057,6 +1091,7 @@ ${d.fallas.map(f => `
         btn.classList.add("active");
         document.getElementById("ft-content").innerHTML = this.renderTab(this.activeTab);
         this.bindContentEvents();
+        this.actualizarGuia();
       });
     });
 
@@ -1071,8 +1106,12 @@ ${d.fallas.map(f => `
         if (btn.dataset.gas)  this.activePTGas   = btn.dataset.gas;
         document.getElementById("ft-content").innerHTML = this.renderTab(this.activeTab);
         this.bindContentEvents();
+        this.actualizarGuia();
       });
     });
+
+    document.getElementById("gdBtn")?.addEventListener("click", () => this.pintarDecisionGas());
+    document.getElementById("gdEstimarBtn")?.addEventListener("click", () => this.estimarDesdeReposo());
 
     // ─── IDENTIFICADOR DE GAS POR REPOSO ────────────
     document.getElementById("ftIdBtnIdentificar")?.addEventListener("click", () => {
@@ -1164,6 +1203,26 @@ ${d.fallas.map(f => `
     });
 
     // Conversor de presión
+    // ─── POTENCIA: W / frigorías / BTU / TR ───────────
+    document.getElementById("calcPotencia")?.addEventListener("click", () => {
+      const valor = parseFloat(document.getElementById("calcPotValor").value);
+      const unidad = document.getElementById("calcPotUnidad").value;
+      const el = document.getElementById("calcPotResult");
+      if (!isFinite(valor)) { el.innerHTML = '<div class="calc-error">⚠️ Ingresá un valor.</div>'; return; }
+      // Todo se pasa a vatios y desde ahí a cada unidad
+      const W_POR = { w: 1, frig: 1.163, btu: 0.293071, tr: 3516.85 };
+      const enW = valor * W_POR[unidad];
+      const fila = (nombre, v, dec) => `<div class="calc-ref-row"><span class="calc-ref-label">${nombre}</span><span class="calc-ref-val" style="color:#00d9ff;font-weight:700;">${v.toLocaleString("es-AR", { maximumFractionDigits: dec })}</span></div>`;
+      el.innerHTML = `
+        <div class="calc-ref-card" style="margin-top:12px;">
+          ${fila("Vatios (W)", enW, 0)}
+          ${fila("Frigorías/h (kcal/h)", enW / 1.163, 0)}
+          ${fila("BTU/h", enW / 0.293071, 0)}
+          ${fila("TR (toneladas)", enW / 3516.85, 2)}
+        </div>
+        <div style="font-size:11px;color:#8899aa;margin-top:6px;">1 frigoría = 1 kcal/h ≈ 1,163 W. 1 TR = 12.000 BTU/h ≈ 3.517 W.</div>`;
+    });
+
     document.getElementById("calcConversor")?.addEventListener("click", () => {
       const valor  = parseFloat(document.getElementById("calcConvValor")?.value);
       const unidad = document.getElementById("calcConvUnidad")?.value;
@@ -1371,65 +1430,72 @@ ${d.fallas.map(f => `
         </div>`;
     });
 
-    // ─── LEY DEL +30 ────────────────────────────────
-    const mas30Btn = document.getElementById("calcMas30");
-    if (mas30Btn) {
-      const pintarTabla = () => {
-        const tablaEl = document.getElementById("mas30Tabla");
-        const gas = document.getElementById("mas30Gas")?.value;
-        if (!tablaEl || !gas || !window.LeyMas30) return;
-        const filas = window.LeyMas30.generarTablaReferencia(gas, 15, 45, 5);
-        tablaEl.innerHTML = `
-          <table style="width:100%;border-collapse:collapse;text-align:center;">
-            <tr style="color:#00d9ff;"><th>T° amb.</th><th>Mín</th><th>Esperada</th><th>Máx</th></tr>
-            ${filas.map(f => `<tr><td>${f.temperatura}°C</td><td>${f.minimo}</td><td><strong>${f.psi_esperada}</strong></td><td>${f.maximo}</td></tr>`).join("")}
-          </table>
-          <div style="margin-top:8px;color:#8899aa;font-size:12px;">PSI de alta (psig). Margen ±5%. Con equipo en régimen y condensador limpio.</div>`;
+    // ─── LEY DEL +30 (succión en frío) ───────────────
+    if (document.getElementById("calcMas30") && typeof LeyMas30 !== "undefined") {
+      const ACCION = {
+        CORRECTA: "Succión dentro de la referencia para esa temperatura. Confirmá con el SH.",
+        "LEVEMENTE BAJA": "Monitorear. Confirmá con el SH: si está alto, puede faltar gas.",
+        BAJA: "Succión baja: revisá fugas, filtro sucio o poco flujo de aire en el evaporador. Confirmá con el SH: SH alto sugiere falta de gas; SH bajo sugiere restricción o poco flujo.",
+        "LEVEMENTE ALTA": "Monitorear. Puede haber mucha carga térmica. Confirmá con el SH.",
+        ALTA: "Succión alta: mucha carga térmica o exceso de gas. Confirmá con el SH: SH bajo con succión alta sugiere exceso de gas o retorno de líquido."
       };
-      pintarTabla();
-      document.getElementById("mas30Gas")?.addEventListener("change", pintarTabla);
-
-      mas30Btn.addEventListener("click", () => {
-        const el   = document.getElementById("mas30Result");
-        const gas  = document.getElementById("mas30Gas")?.value;
-        const temp = parseFloat(document.getElementById("mas30Temp")?.value);
-        const medRaw = document.getElementById("mas30PsiMedida")?.value;
+      const COLOR = { CORRECTA: "#44cc88", "LEVEMENTE BAJA": "#ff9b42", "LEVEMENTE ALTA": "#ff9b42", BAJA: "#ff4455", ALTA: "#ff4455" };
+      const pintarFormula = () => {
+        const gas = document.getElementById("mas30Gas").value;
+        const F = LeyMas30.FORMULAS[gas];
+        document.getElementById("mas30Formula").innerHTML = F ? `Fórmula: <strong>${F.texto}</strong>` : "";
+      };
+      const pintarTabla = () => {
+        const gas = document.getElementById("mas30Gas").value;
+        const el = document.getElementById("mas30Tabla");
         if (!el) return;
-        if (!window.LeyMas30) {
-          el.innerHTML = '<div class="calc-error">⚠️ Módulo Ley del +30 no cargado. Recargá la app.</div>';
-          return;
-        }
-        if (isNaN(temp)) {
-          el.innerHTML = '<div class="calc-error">⚠️ Ingresá la temperatura ambiente.</div>';
-          return;
-        }
-        const rango = window.LeyMas30.calcularRango(gas, temp);
-        if (!rango) {
-          el.innerHTML = '<div class="calc-error">⚠️ Gas no reconocido.</div>';
+        const filas = LeyMas30.tablaFrio(gas, 15, 45, 5);
+        if (!filas.length) { el.innerHTML = "Sin referencia para este gas."; return; }
+        const F = LeyMas30.FORMULAS[gas];
+        el.innerHTML = F.valida ? `
+          <table style="width:100%; border-collapse:collapse; text-align:center;">
+            <tr style="color:#00d9ff;"><th>T° amb.</th><th>Succión ref.</th><th>Evaporación</th></tr>
+            ${filas.map(f => `<tr><td>${f.tamb}°C</td><td><strong>${f.psi}</strong> psi</td><td>${f.Te} °C</td></tr>`).join("")}
+          </table>
+          <div style="margin-top:8px;color:#8899aa;font-size:12px;">Presiones de succión en psi. Equipo en frío, con filtro limpio y carga normal.</div>`
+        : `<div style="color:#ff9b42;">${F.nota}</div>`;
+      };
+      document.getElementById("mas30Gas")?.addEventListener("change", () => { pintarFormula(); pintarTabla(); });
+      document.getElementById("calcMas30").addEventListener("click", () => {
+        const el = document.getElementById("mas30Result");
+        const gas = document.getElementById("mas30Gas").value;
+        const temp = parseFloat(document.getElementById("mas30Temp").value);
+        const medRaw = document.getElementById("mas30PsiMedida").value;
+        if (!isFinite(temp)) { el.innerHTML = '<div class="calc-error">⚠️ Ingresá la temperatura ambiente.</div>'; return; }
+        const ref = LeyMas30.referenciaFrio(gas, temp);
+        if (!ref) { el.innerHTML = '<div class="calc-error">⚠️ Gas no reconocido.</div>'; return; }
+        if (!ref.valida) {
+          el.innerHTML = `<div class="ft-card" style="border-left:4px solid #ff9b42;">
+            <div style="font-weight:800;color:#ff9b42;">No usar esta referencia para ${ref.nombre}</div>
+            <div style="margin-top:6px;">${ref.nota}</div>
+            <div style="margin-top:6px;font-size:12px;color:#8899aa;">Fórmula ${ref.formula} con ${temp} °C: ${ref.psi} psi (evaporación ${ref.Te} °C).</div></div>`;
           return;
         }
         let html = `
           <div class="ft-card" style="margin-top:8px;">
-            <div style="font-size:13px;color:#8899aa;">PSI de alta esperada (${gas.toUpperCase()} a ${temp}°C)</div>
-            <div style="font-size:32px;font-weight:800;color:#00d9ff;">${rango.esperado} psi</div>
-            <div style="font-size:13px;color:#8899aa;">Rango aceptable: ${rango.minimo} – ${rango.maximo} psi</div>
+            <div style="font-size:13px;color:#8899aa;">Succión de referencia (${ref.nombre}, ${ref.formula}, ${temp}°C)</div>
+            <div style="font-size:32px;font-weight:800;color:#00d9ff;">${ref.psi} psi</div>
+            <div style="font-size:13px;color:#8899aa;">Equivale a una evaporación de ${ref.Te} °C</div>
           </div>`;
-        if (medRaw !== undefined && medRaw !== "" && !isNaN(parseFloat(medRaw))) {
-          const d = window.LeyMas30.diagnosticar(gas, temp, parseFloat(medRaw));
-          if (d && d.valido) {
-            const color = d.estado === "CORRECTA" ? "#44cc88"
-                        : d.estado.startsWith("LEVEMENTE") ? "#ff9b42" : "#ff4455";
-            html += `
-              <div class="ft-card" style="margin-top:8px;border-left:4px solid ${color};">
-                <div style="font-weight:800;color:${color};">${d.estado}</div>
-                <div>${d.diagnostico}</div>
-                <div style="margin-top:4px;">👉 ${d.accion}</div>
-                <div style="margin-top:4px;font-size:12px;color:#8899aa;">Diferencia: ${d.diferencia} psi (${d.porcentaje}%)</div>
-              </div>`;
-          }
+        if (medRaw !== "" && isFinite(parseFloat(medRaw))) {
+          const r = LeyMas30.evaluarFrio({ gas, tamb: temp, presion: medRaw });
+          html += `
+            <div class="ft-card" style="margin-top:8px;border-left:4px solid ${COLOR[r.estado]};">
+              <div style="font-weight:800;color:${COLOR[r.estado]};">${r.estado}</div>
+              <div>Succión medida ${r.medida} psi vs referencia ${ref.psi} psi</div>
+              <div style="margin-top:4px;">👉 ${ACCION[r.estado]}</div>
+              <div style="margin-top:4px;font-size:12px;color:#8899aa;">Diferencia: ${r.medida - ref.psi > 0 ? "+" : ""}${Math.round((r.medida - ref.psi) * 10) / 10} psi (${r.desvPct > 0 ? "+" : ""}${r.desvPct}%)</div>
+            </div>`;
         }
         el.innerHTML = html;
       });
+      pintarFormula();
+      pintarTabla();
     }
 
     document.querySelectorAll(".ft-gas-btn").forEach(btn => {
@@ -1444,6 +1510,138 @@ ${d.fallas.map(f => `
   // ═══════════════════════════════════════════════
   // GASES — tipos, estado, reemplazos, compatibilidad
   // ═══════════════════════════════════════════════
+  // ═══════════════════════════════════════════════
+  // ¿RECARGAR O RECUPERAR Y CARGAR DESDE CERO?
+  // ═══════════════════════════════════════════════
+  renderDecisionGas() {
+    const gases = this.data?.gases?.refrigerantes || [];
+    const opts = gases.map(g => `<option value="${g.nombre}">${g.nombre}</option>`).join("");
+    return `
+<section class="gas-decision-card">
+  <div class="gas-decision-titulo">🧭 ¿Recargar o recuperar y cargar desde cero?</div>
+  <p class="gas-decision-intro">Contestá lo que ves en el equipo. La respuesta sale según el tipo de gas: puro, casi azeotrópico o zeotrópico.</p>
+  <div class="gas-decision-form">
+    <label>Gas del equipo
+      <select id="gdGas" class="hvac-select">${opts}</select>
+    </label>
+    <label>¿La fuga está reparada (o no hay fuga)?
+      <select id="gdReparada" class="hvac-select">
+        <option value="si">Sí</option>
+        <option value="no">No, todavía no la encontré</option>
+      </select>
+    </label>
+    <label>¿Cuánto gas se perdió?
+      <select id="gdPerdida" class="hvac-select">
+        <option value="ninguna">Nada, no hay pérdida</option>
+        <option value="poca">Poca, y la podés estimar</option>
+        <option value="mucha">Mucha o no sé cuánta</option>
+        <option value="vacio">El equipo está vacío o sin presión</option>
+      </select>
+    </label>
+    <label>¿Abriste el sistema? (compresor, evaporador, filtro grande)
+      <select id="gdGrande" class="hvac-select">
+        <option value="no">No</option>
+        <option value="si">Sí</option>
+      </select>
+    </label>
+    <label>¿Sospechás que el gas está contaminado o mezclado?
+      <select id="gdContaminado" class="hvac-select">
+        <option value="no">No</option>
+        <option value="si">Sí (aire, humedad, aceite quemado o mezcla)</option>
+      </select>
+    </label>
+    <div class="gas-decision-reposo">
+      <div class="gas-decision-sub">🌡️ Opcional: estimar la pérdida con la presión de reposo</div>
+      <div class="gas-decision-intro">Equipo apagado 30 min o más, a la temperatura ambiente. La presión se iguala y debe coincidir con la de saturación del gas.</div>
+      <label>Temperatura ambiente (°C)<input id="gdTamb" type="number" step="0.5" class="hvac-select" /></label>
+      <label>Presión de reposo medida (psig)<input id="gdPsiRep" type="number" step="1" class="hvac-select" /></label>
+      <label class="gas-decision-check"><input id="gdReposoOk" type="checkbox" /> Está apagado hace 30 min o más y a temperatura ambiente</label>
+      <button id="gdEstimarBtn" class="hvac-btn">Estimar desde la presión</button>
+      <div id="gdEstimacion"></div>
+      <div class="gas-decision-nota">Para una pérdida exacta no alcanza la presión: recuperá el gas y pesalo contra la carga de la placa.</div>
+    </div>
+    <button id="gdBtn" class="hvac-btn">Ver recomendación</button>
+  </div>
+  <div id="gdResultado"></div>
+</section>`;
+  },
+
+  // Presión (psig) de saturación del gas a una temperatura, usando las tablas de SHSCEngine
+  presionReposoEsperada(gas, tambC) {
+    if (typeof SHSCEngine === "undefined") return null;
+    const key = (gas || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!["r410a","r32","r22","r134a","r404a"].includes(key)) return null;
+    // Buscar los límites válidos de la tabla (fuera de ellos psiToTsat devuelve null)
+    let lo = 0, hi = 800;
+    while (lo < hi && SHSCEngine.psiToTsat(lo, key) === null) lo += 5;
+    while (hi > lo && SHSCEngine.psiToTsat(hi, key) === null) hi -= 5;
+    const t0 = SHSCEngine.psiToTsat(lo, key), t1 = SHSCEngine.psiToTsat(hi, key);
+    if (t0 === null || t1 === null || tambC < t0 || tambC > t1) return null;
+    for (let i = 0; i < 60; i++) {
+      const m = (lo + hi) / 2;
+      const t = SHSCEngine.psiToTsat(m, key);
+      if (t === null || t < tambC) lo = m; else hi = m;
+    }
+    return Math.round((lo + hi) / 2);
+  },
+
+  estimarDesdeReposo() {
+    const gases = this.data?.gases?.refrigerantes || [];
+    const nombre = document.getElementById("gdGas").value;
+    const gas = gases.find(g => g.nombre === nombre) || {};
+    const tamb = parseFloat(document.getElementById("gdTamb").value);
+    const medido = parseFloat(document.getElementById("gdPsiRep").value);
+    const salida = document.getElementById("gdEstimacion");
+    const aviso = t => { salida.innerHTML = `<div class="gas-decision-aviso">${t}</div>`; };
+    if (!document.getElementById("gdReposoOk").checked)
+      return aviso("Primero dejá el equipo apagado al menos 30 minutos, a la temperatura ambiente, y marcá la casilla.");
+    if (!isFinite(tamb) || !isFinite(medido))
+      return aviso("Ingresá la temperatura ambiente y la presión de reposo.");
+    const esperado = this.presionReposoEsperada(nombre.replace(/\s*\(.*\)$/, ""), tamb);
+    if (esperado === null)
+      return aviso("No tengo tabla de presión para este gas o esa temperatura. Usá las preguntas de abajo.");
+    const r = GasDecision.estimarReposo({ esperado, medido });
+    document.getElementById("gdPerdida").value = r.perdida;
+    // Cada estimación reajusta el campo: no arrastra un "contaminado" de la vez anterior
+    document.getElementById("gdContaminado").value = r.contaminado ? "si" : "no";
+    const signo = r.desvPct > 0 ? "+" : "";
+    salida.innerHTML = `
+<div class="gas-decision-aviso">
+  <strong>Esperado a ${tamb} °C:</strong> ${esperado} psig · <strong>Medido:</strong> ${medido} psig · <strong>Desviación:</strong> ${signo}${r.desvPct} %<br>
+  ${r.texto}
+  <div class="gas-decision-nota">Bandas orientativas (±5 %, -15 %, -40 %). Validalas con tu experiencia.</div>
+</div>`;
+    this.pintarDecisionGas();
+  },
+
+  pintarDecisionGas() {
+    const gases = this.data?.gases?.refrigerantes || [];
+    const nombre = document.getElementById("gdGas").value;
+    const gas = gases.find(g => g.nombre === nombre) || {};
+    const r = GasDecision.evaluar({
+      gas: nombre,
+      tipo: gas.tipo_mezcla || "puro",
+      reparada: document.getElementById("gdReparada").value === "si",
+      perdida: document.getElementById("gdPerdida").value,
+      grande: document.getElementById("gdGrande").value === "si",
+      contaminado: document.getElementById("gdContaminado").value === "si"
+    });
+    const colores = { ok: "#00cc66", warn: "#ff9b42", stop: "#ff5252" };
+    const li = arr => arr.map(t => `<li>${t}</li>`).join("");
+    const tipoTxt = { puro: "gas puro", casi_azeotropica: "mezcla casi azeotrópica", zeotropica: "mezcla zeotrópica" }[gas.tipo_mezcla] || "gas puro";
+    document.getElementById("gdResultado").innerHTML = `
+<div class="gas-decision-res" style="border-left:4px solid ${colores[r.nivel]}">
+  <div class="gas-decision-res-titulo" style="color:${colores[r.nivel]}">${r.titulo}</div>
+  <div class="gas-decision-tipo">${nombre} · ${tipoTxt}</div>
+  <div class="gas-decision-sub">¿Por qué?</div>
+  <ul class="mentor-guia-lista">${li(r.razones)}</ul>
+  <div class="gas-decision-sub">Qué hacer</div>
+  <ol class="mentor-guia-lista">${li(r.pasos)}</ol>
+  ${r.avisos.length ? `<div class="gas-decision-aviso">${li(r.avisos)}</div>` : ""}
+  <div class="gas-decision-nota">Orientación de campo. Antes de cargar, confirmá con la ficha del fabricante.</div>
+</div>`;
+  },
+
   renderGases() {
     const gases = this.data?.gases?.refrigerantes || [];
     if (!gases.length) return `<div style="padding:20px;color:#445566">Sin datos de gases.</div>`;
@@ -1562,7 +1760,7 @@ ${d.fallas.map(f => `
 </div>`;
     }).join("");
 
-    return gwpHTML + cardsHTML;
+    return this.renderDecisionGas() + gwpHTML + cardsHTML;
   },
 
 
@@ -1933,48 +2131,40 @@ ${cardsHTML}
 
   renderMas30() {
     return `
-<div class="ft-info-badge">⚖️ Ley del +30 — Cálculo rápido de PSI esperada según temperatura ambiente</div>
+<div class="ft-info-badge">⚖️ Ley del +30 — referencia de succión en frío</div>
 
-<div class="ft-card" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 100, 150, 0.1));">
-  <div class="ft-card-header">
-    <span class="ft-card-title">Cálculo Rápido de Carga</span>
-  </div>
-
+<div class="ft-card">
+  <div class="ft-card-header"><span class="ft-card-title">Cálculo rápido de succión</span></div>
   <div class="ft-form-group">
-    <label>🧊 Gas Refrigerante</label>
-    <select id="mas30Gas" style="width: 100%; padding: 10px; background: #07111f; color: #00d9ff; border: 1px solid #00d9ff; border-radius: 6px;">
-      <option value="r22">R22 (Antigua) — T + 30</option>
-      <option value="r134a">R134A (Auto) — (T + 32) × 1.5</option>
-      <option value="r32">R32 (Moderno) — (T + 28) × 2</option>
-      <option value="r410a" selected>R410A (Estándar) — (T + 30) × 2</option>
-      <option value="r404a">R404A (Baja Temp) — (T + 35) × 1.8</option>
+    <label>🧊 Refrigerante</label>
+    <select id="mas30Gas" style="width:100%; padding:10px; background:#07111f; color:#00d9ff; border:1px solid #00d9ff; border-radius:6px;">
+      <option value="r22">R22 (antiguo)</option>
+      <option value="r410a" selected>R410A</option>
+      <option value="r32">R32</option>
+      <option value="r134a">R134a (auto / comercial)</option>
+      <option value="r404a">R404A (baja temperatura)</option>
     </select>
   </div>
-
   <div class="ft-form-group">
-    <label>🌡️ Temperatura Ambiente (°C)</label>
-    <input type="number" id="mas30Temp" placeholder="ej: 25" min="0" max="50" style="width: 100%; padding: 10px; background: #07111f; color: #fff; border: 1px solid #00d9ff; border-radius: 6px;">
+    <label>🌡️ Temperatura ambiente (°C)</label>
+    <input type="number" id="mas30Temp" placeholder="ej: 30" min="0" max="50" style="width:100%; padding:10px; background:#07111f; color:#fff; border:1px solid #00d9ff; border-radius:6px;" />
   </div>
-
   <div class="ft-form-group">
-    <label>📊 PSI Alta Medida (opcional para diagnóstico)</label>
-    <input type="number" id="mas30PsiMedida" placeholder="ej: 110" style="width: 100%; padding: 10px; background: #07111f; color: #fff; border: 1px solid #00d9ff; border-radius: 6px;">
+    <label>📊 Presión de succión medida (psi, válvula de baja)</label>
+    <input type="number" id="mas30PsiMedida" placeholder="ej: 118" style="width:100%; padding:10px; background:#07111f; color:#fff; border:1px solid #00d9ff; border-radius:6px;" />
   </div>
-
-  <button id="calcMas30" style="width: 100%; padding: 12px; background: #00d9ff; color: #07111f; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 12px;">
-    ⚖️ Calcular PSI Esperada
-  </button>
-
-  <div id="mas30Result" style="margin-top: 16px;"></div>
+  <div id="mas30Formula" style="font-size:12px; color:#8899aa; margin-bottom:10px;"></div>
+  <button id="calcMas30" class="hvac-btn" style="width:100%; margin-top:6px;">⚖️ Calcular referencia</button>
+  <div id="mas30Result" style="margin-top:16px;"></div>
 </div>
 
-<div class="ft-card" style="background: rgba(0, 217, 255, 0.05); margin-top: 16px;">
-  <div class="ft-card-header">
-    <span class="ft-card-title">📋 Referencia Rápida</span>
-  </div>
-  <div id="mas30Tabla" style="font-size: 13px; line-height: 1.6;"></div>
+<div class="ft-card" style="margin-top:16px; background: rgba(0,217,255,0.05);">
+  <div class="ft-card-header"><span class="ft-card-title">📋 Referencia rápida (modo frío)</span></div>
+  <div id="mas30Tabla" style="font-size:13px; line-height:1.6;"></div>
 </div>
+
+<div style="font-size:12px; color:#8899aa; padding:8px 4px;">Solo para modo frío. En calor esta referencia no aplica. Es una referencia práctica: confirmá siempre con SH y SC.</div>
 `;
-  }
+  },
 
 };

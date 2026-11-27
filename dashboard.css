@@ -6322,3 +6322,25 @@ font-size:13px;
 }
 .presup-catalogo-car .presup-catalogo-titulo { color: #ff9b42; }
 .presup-catalogo-car .presup-catalogo-arrow  { color: #ff9b42; }
+
+/* ===== Guía del Mentor por herramienta ===== */
+.mentor-guia { margin: 12px 0; }
+.mentor-guia-sumario { cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none; padding: 4px 0; }
+.mentor-guia-sumario::-webkit-details-marker { display: none; }
+.mentor-guia-lista { margin: 6px 0 0 18px; padding: 0; }
+.mentor-guia-lista li { margin: 6px 0; line-height: 1.4; }
+
+/* ===== Decisión: recargar o recuperar y cargar desde cero ===== */
+.gas-decision-card { margin: 12px 0 16px; padding: 14px; border-radius: 12px; background: rgba(0,217,255,.06); border: 1px solid rgba(0,217,255,.25); }
+.gas-decision-titulo { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.gas-decision-intro { font-size: 13px; opacity: .85; margin: 4px 0 10px; line-height: 1.4; }
+.gas-decision-form { display: grid; gap: 10px; }
+.gas-decision-form label { display: grid; gap: 4px; font-size: 13px; }
+.gas-decision-res { margin-top: 14px; padding: 12px; border-radius: 10px; background: rgba(0,0,0,.25); }
+.gas-decision-res-titulo { font-weight: 700; font-size: 15px; }
+.gas-decision-tipo { font-size: 12px; opacity: .75; margin: 2px 0 8px; }
+.gas-decision-sub { font-weight: 600; font-size: 13px; margin-top: 8px; }
+.gas-decision-aviso { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(255,155,66,.12); font-size: 13px; }
+.gas-decision-nota { margin-top: 10px; font-size: 11px; opacity: .6; }
+.gas-decision-reposo { margin-top: 12px; padding: 10px; border-radius: 10px; background: rgba(255,255,255,.04); display: grid; gap: 8px; }
+.gas-decision-check { display: flex !important; align-items: center; gap: 8px; }

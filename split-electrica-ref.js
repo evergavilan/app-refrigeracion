@@ -40,7 +40,7 @@ Conexión eléctrica simplificada
 <section class="references-card">
 
 <img
-src="split-electrica.png"
+src="split-electrica.webp"
 alt="Split Eléctrica"
 style="
 width:100%;

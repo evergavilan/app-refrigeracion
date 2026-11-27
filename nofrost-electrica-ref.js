@@ -40,7 +40,7 @@ Deshielo y airflow eléctrico
 <section class="references-card">
 
 <img
-src="nofrost-electrica.png"
+src="nofrost-electrica.webp"
 alt="No Frost Eléctrica"
 style="
 width:100%;

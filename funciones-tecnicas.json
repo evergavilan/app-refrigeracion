@@ -1797,7 +1797,8 @@
           "Si el equipo con R22 necesita recarga frecuente, evaluar directamente el reemplazo del equipo.",
           "Nunca mezclar R22 con ningún otro gas — siempre recuperar primero."
         ],
-        "mentor": "El R22 tiene los días contados. Si el cliente te llama por un equipo viejo de R22 que perdió gas, hacé los números con él: el gas sale caro, el equipo ya tiene años, y la eficiencia es baja. A veces conviene cambiar el equipo."
+        "mentor": "El R22 tiene los días contados. Si el cliente te llama por un equipo viejo de R22 que perdió gas, hacé los números con él: el gas sale caro, el equipo ya tiene años, y la eficiencia es baja. A veces conviene cambiar el equipo.",
+        "tipo_mezcla": "puro"
       },
       {
         "nombre": "R410A",
@@ -1836,7 +1837,8 @@
           "Si cargás en fase gaseosa, el R32 y el R125 se separan y la mezcla ya no es R410A.",
           "⚠️ GWP 2088 — está en la mira de regulaciones futuras. Los nuevos modelos ya vienen con R32."
         ],
-        "mentor": "El R410A tiene un problema: hay que cargarlo en líquido y mucha gente lo carga en gas. Si cargás en gas, estás cambiando la proporción R32/R125 y el equipo nunca va a trabajar bien. Esto explica muchos 'poco frío' después de una recarga."
+        "mentor": "El R410A tiene un problema: hay que cargarlo en líquido y mucha gente lo carga en gas. Si cargás en gas, estás cambiando la proporción R32/R125 y el equipo nunca va a trabajar bien. Esto explica muchos 'poco frío' después de una recarga.",
+        "tipo_mezcla": "casi_azeotropica"
       },
       {
         "nombre": "R32",
@@ -1869,7 +1871,8 @@
           "💡 Se carga en FASE LÍQUIDA igual que el R410A.",
           "Presiones muy similares al R410A — la diferencia es de 5-15 PSI. Siempre verificar plaqueta para no confundirlos."
         ],
-        "mentor": "El R32 es A2L — levemente inflamable. Mucha gente lo trata igual que el R410A. No es lo mismo: ventilá el área antes de trabajar y no uses herramientas que hagan chispas. Con R32 el riesgo es bajo comparado con el R600a, pero está."
+        "mentor": "El R32 es A2L — levemente inflamable. Mucha gente lo trata igual que el R410A. No es lo mismo: ventilá el área antes de trabajar y no uses herramientas que hagan chispas. Con R32 el riesgo es bajo comparado con el R600a, pero está.",
+        "tipo_mezcla": "puro"
       },
       {
         "nombre": "R134a",
@@ -1907,7 +1910,8 @@
           "💡 En heladeras: presiones muy bajas. Si medís menos de 0 PSI (vacío) en una heladera, pensá en R600a antes que en fuga.",
           "El R134a y el R600a tienen presiones de reposo completamente distintas — clave para identificar el gas sin etiqueta."
         ],
-        "mentor": "El R134a en heladeras trabaja a presiones muy bajas. Muchos técnicos de split no están acostumbrados — el manómetro puede parecer vacío cuando en realidad está cargado. Verificar siempre qué gas tiene la heladera antes de tocarla."
+        "mentor": "El R134a en heladeras trabaja a presiones muy bajas. Muchos técnicos de split no están acostumbrados — el manómetro puede parecer vacío cuando en realidad está cargado. Verificar siempre qué gas tiene la heladera antes de tocarla.",
+        "tipo_mezcla": "puro"
       },
       {
         "nombre": "R600a (Isobutano)",
@@ -1934,7 +1938,8 @@
           "💡 La carga es muy pequeña (50-120g). Usar balanza de precisión de 1g.",
           "💡 Manómetro especial — las presiones son tan bajas que un manómetro convencional no discrimina bien. Algunos modelos requieren manómetro en Bar."
         ],
-        "mentor": "El R600a es el que más respeto me da. No porque sea difícil técnicamente — la carga es pequeña y las presiones son bajas. Sino porque una heladera en la cocina de alguien, con una fuga de R600a, puede acumular gas cerca del piso y explotar con el piloto de la cocina. Ventilación siempre. Sin excepciones."
+        "mentor": "El R600a es el que más respeto me da. No porque sea difícil técnicamente — la carga es pequeña y las presiones son bajas. Sino porque una heladera en la cocina de alguien, con una fuga de R600a, puede acumular gas cerca del piso y explotar con el piloto de la cocina. Ventilación siempre. Sin excepciones.",
+        "tipo_mezcla": "puro"
       },
       {
         "nombre": "R404A",
@@ -1981,7 +1986,8 @@
           "La carga de R448A es aproximadamente un 2-5% menos que la de R404A en el mismo equipo.",
           "⚠️ El R404A es mezcla zeótropa — se fracción al ventilar. Siempre recuperar con recuperadora."
         ],
-        "mentor": "El R404A tiene los días contados y con razón — GWP 3922 es un disparate. Cuando tenés que intervenir un equipo de R404A, es el momento de hablar con el cliente sobre el R448A. El reemplazo es una vuelta de aceite, cambio de gas y listo. No es un cambio de equipo."
+        "mentor": "El R404A tiene los días contados y con razón — GWP 3922 es un disparate. Cuando tenés que intervenir un equipo de R404A, es el momento de hablar con el cliente sobre el R448A. El reemplazo es una vuelta de aceite, cambio de gas y listo. No es un cambio de equipo.",
+        "tipo_mezcla": "zeotropica"
       },
       {
         "nombre": "R448A",
@@ -2006,7 +2012,8 @@
           "Compatible con aceite POE — el mismo que usaba el R404A. Verificar que esté limpio antes de recargar.",
           "⚠️ Es mezcla zeótropa — recuperar siempre con recuperadora, no purgar a la atmósfera."
         ],
-        "mentor": "El R448A es la respuesta correcta cuando te preguntan qué poner en lugar del R404A. No es un parche — es una mejora real: menos GWP, mismo rendimiento, mismos compresores. El trabajo extra es el cambio de aceite, que deberías hacer igual cada ciertos años."
+        "mentor": "El R448A es la respuesta correcta cuando te preguntan qué poner en lugar del R404A. No es un parche — es una mejora real: menos GWP, mismo rendimiento, mismos compresores. El trabajo extra es el cambio de aceite, que deberías hacer igual cada ciertos años.",
+        "tipo_mezcla": "zeotropica"
       },
       {
         "nombre": "R422D",
@@ -2031,7 +2038,8 @@
           "Rendimiento levemente inferior al R22 original — normal y aceptable.",
           "La carga suele ser 5-10% menor que la carga original de R22."
         ],
-        "mentor": "El R422D me salvó en más de un trabajo. El cliente tiene un equipo viejo de R22 que todavía funciona pero perdió gas. Con el R22 caro y escaso, el R422D es la solución: recuperás el R22 que queda, limpiás, cargás R422D y el equipo sigue. No es perfecto pero cumple."
+        "mentor": "El R422D me salvó en más de un trabajo. El cliente tiene un equipo viejo de R22 que todavía funciona pero perdió gas. Con el R22 caro y escaso, el R422D es la solución: recuperás el R22 que queda, limpiás, cargás R422D y el equipo sigue. No es perfecto pero cumple.",
+        "tipo_mezcla": "zeotropica"
       },
       {
         "nombre": "R1234yf",
@@ -2055,7 +2063,8 @@
           "A2L: levemente inflamable. Ventilación obligatoria al trabajar.",
           "💡 GWP 4 — prácticamente neutro. Es el gas del futuro para automotriz."
         ],
-        "mentor": "El R1234yf es solo para el taller de auto. Si te llega un auto nuevo con aire acondicionado, fijate en la etiqueta — si dice R1234yf necesitás el equipo específico. Con las herramientas de R134a no podés tocarlo."
+        "mentor": "El R1234yf es solo para el taller de auto. Si te llega un auto nuevo con aire acondicionado, fijate en la etiqueta — si dice R1234yf necesitás el equipo específico. Con las herramientas de R134a no podés tocarlo.",
+        "tipo_mezcla": "puro"
       }
     ]
   },

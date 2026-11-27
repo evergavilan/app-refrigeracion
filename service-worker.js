@@ -93,23 +93,23 @@ const FILES_TO_CACHE = [
 
   "./diagnostico-historial.js",
   "./referencias-data.js",
-  "./temp-heladera.js",
   "./vacio-carga.js",
   "./presupuesto-pro.js",
   "./novedades.js",
   "./changelog.json",
 
   "./calculadoras.json",
-  "./temp-heladera.json",
+  "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+  "./gas-decision.js",
   "./icon-192.png",
   "./icon-512.png",
-  "./logo-dyf.png",
-  "./split-circuito.png",
-  "./split-electrica.png",
-  "./ciclica-circuito.png",
-  "./ciclica-electrica.png",
-  "./nofrost-circuito.png",
-  "./nofrost-electrica.png"
+  "./logo-dyf.webp",
+  "./split-circuito.webp",
+  "./split-electrica.webp",
+  "./ciclica-circuito.webp",
+  "./ciclica-electrica.webp",
+  "./nofrost-circuito.webp",
+  "./nofrost-electrica.webp"
 
 ];
 

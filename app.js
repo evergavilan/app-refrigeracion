@@ -27,7 +27,6 @@ const Router = {
 "caneria": () => FuncionesTecnicas.render("caneria"),
 "relay": () => FuncionesTecnicas.render("relay"),
 "resistencias": () => FuncionesTecnicas.render("resistencias"),
-    "shsc":      () => FuncionesTecnicas.render("shsc"),
     "mas30":     () => FuncionesTecnicas.render("mas30"),
     "historial":  ()      => Historial.render(),
     "dx-historial": ()    => DxHistorial.render(),
@@ -53,7 +52,13 @@ const Router = {
 
   render(route) {
     const handler = this.routes[route] || this.routes["home"];
-    handler();
+    // Esperar a que la pantalla termine de dibujarse (algunas son async)
+    // antes de insertar la guía del Mentor; si no, la sobrescriben.
+    const FT_ROUTES = ["amp","capacitor","temp","pt","shsc","ntc","calc","gases","caneria","relay","resistencias","mas30"];
+    Promise.resolve(handler()).then(() => {
+      // Funciones Técnicas gestiona su propia guía (cambia con pestaña y subpestaña)
+      if (!FT_ROUTES.includes(route)) Mentor.insertarGuia(route);
+    });
   },
 
   init() {
@@ -568,7 +573,7 @@ const HVACApp = {
 <!-- ═══════════════════════════════════════════════ -->
 
 <a href="https://wa.me/541168495693" target="_blank" class="home-contact-card">
-  <img src="./logo-dyf.png" class="home-contact-logo" alt="D&F"/>
+  <img src="./logo-dyf.webp" class="home-contact-logo" alt="D&F"/>
   <div class="home-contact-info">
     <div class="home-contact-label">¿Necesitás servicio técnico?</div>
     <div class="home-contact-tel">📲 +54 11 6849 5693</div>

@@ -1,6 +1,6 @@
 // =====================================================
 // HVAC PRO ARGENTINA — MENTOR.JS v3
-// El Mentor: 30 años en el rubro. Voz propia.
+// El Mentor: Más de 20 años en el rubro. Voz propia.
 // =====================================================
 
 const Mentor = {
@@ -123,7 +123,7 @@ const Mentor = {
     <span class="mentor-dx-avatar">👨‍🔧</span>
     <div>
       <div class="mentor-dx-nombre">El Mentor</div>
-      <div class="mentor-dx-subtitulo">30 años en el rubro</div>
+      <div class="mentor-dx-subtitulo">Más de 20 años en el rubro</div>
     </div>
   </div>
   <div class="mentor-obs-bloque">
@@ -187,7 +187,7 @@ const Mentor = {
     <span class="mentor-dx-avatar">👨‍🔧</span>
     <div>
       <div class="mentor-dx-nombre">El Mentor</div>
-      <div class="mentor-dx-subtitulo">30 años en el rubro</div>
+      <div class="mentor-dx-subtitulo">Más de 20 años en el rubro</div>
     </div>
   </div>
 
@@ -216,6 +216,41 @@ const Mentor = {
 
     const card = resultEl.querySelector(".dx-result-card");
     if (card) card.insertAdjacentHTML("beforeend", bloque);
-  }
+  },
+
+  // ═══════════════════════════════════════════════
+  // GUÍA DE HERRAMIENTA (antes de medir / cómo leer)
+  // Se muestra al entrar a la pantalla de la herramienta.
+  // ═══════════════════════════════════════════════
+
+  async insertarGuia(ruta, sub = null) {
+    await this.init();
+    // Quitar la guía anterior, esté donde esté
+    document.querySelectorAll(".mentor-guia").forEach(e => e.remove());
+    // Subpestaña primero; si no tiene guía propia, la de la herramienta
+    const g = (sub && this.data?.guias?.[`${ruta}.${sub}`]) || this.data?.guias?.[ruta];
+    if (!g) return;
+    // Dentro de Funciones Técnicas la guía vive en el contenido de la pestaña,
+    // así se actualiza al cambiar de pestaña o subpestaña.
+    const contenedor = document.getElementById("ft-content") || document.getElementById("app");
+    if (!contenedor) return;
+    const li = arr => arr.map(t => `<li>${t}</li>`).join("");
+    const html = `
+<details class="mentor-guia mentor-dx-card" open>
+  <summary class="mentor-guia-sumario">
+    <span class="mentor-dx-avatar">👨‍🔧</span>
+    <span><strong>El Mentor:</strong> ${g.titulo}</span>
+  </summary>
+  <div class="mentor-seccion">
+    <div class="mentor-seccion-titulo">🧰 Antes de medir</div>
+    <ul class="mentor-guia-lista">${li(g.antes_de_medir)}</ul>
+  </div>
+  <div class="mentor-seccion">
+    <div class="mentor-seccion-titulo">🔍 Cómo leer el resultado</div>
+    <ul class="mentor-guia-lista">${li(g.como_leer)}</ul>
+  </div>
+</details>`;
+    contenedor.insertAdjacentHTML("afterbegin", html);
+  },
 
 };

@@ -40,7 +40,7 @@ Conexión eléctrica doméstica
 <section class="references-card">
 
 <img
-src="ciclica-electrica.png"
+src="ciclica-electrica.webp"
 alt="Cíclica Eléctrica"
 style="
 width:100%;
