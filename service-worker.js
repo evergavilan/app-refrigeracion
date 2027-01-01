@@ -101,6 +101,8 @@ const FILES_TO_CACHE = [
   "./calculadoras.json",
   "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
   "./gas-decision.js",
+  "./herramientas.js",
+  "./tema.js",
   "./icon-192.png",
   "./icon-512.png",
   "./logo-dyf.webp",

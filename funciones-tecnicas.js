@@ -1777,8 +1777,8 @@ ${d.fallas.map(f => `
         modelos:   "Equipo pequeño residencial",
         liquido:   { pulg: '1/4"',  mm: "6,35 mm",  pared: "0,76 mm" },
         succion:   { pulg: '3/8"',  mm: "9,52 mm",  pared: "0,80 mm" },
-        tuerca_liq:{ hex: "17 mm",  torque: "18 N·m" },
-        tuerca_suc:{ hex: "22 mm",  torque: "35 N·m" },
+        tuerca_liq:{ hex: '7/16"',  torque: "18 N·m" },
+        tuerca_suc:{ hex: '5/8"',  torque: "35 N·m" },
         largo_max: "10 m",
         nota: "Equipo de habitación pequeña. Con más de 10m de cañería puede perder performance."
       },
@@ -1788,8 +1788,8 @@ ${d.fallas.map(f => `
         modelos:   "Equipo pequeño/mediano",
         liquido:   { pulg: '1/4"',  mm: "6,35 mm",  pared: "0,76 mm" },
         succion:   { pulg: '3/8"',  mm: "9,52 mm",  pared: "0,80 mm" },
-        tuerca_liq:{ hex: "17 mm",  torque: "18 N·m" },
-        tuerca_suc:{ hex: "22 mm",  torque: "35 N·m" },
+        tuerca_liq:{ hex: '7/16"',  torque: "18 N·m" },
+        tuerca_suc:{ hex: '5/8"',  torque: "35 N·m" },
         largo_max: "15 m",
         nota: "Misma cañería que 2250 FG. Tolera algo más de longitud."
       },
@@ -1799,8 +1799,8 @@ ${d.fallas.map(f => `
         modelos:   "Equipo estándar residencial",
         liquido:   { pulg: '1/4"',  mm: "6,35 mm",  pared: "0,80 mm" },
         succion:   { pulg: '1/2"',  mm: "12,70 mm", pared: "0,80 mm" },
-        tuerca_liq:{ hex: "17 mm",  torque: "18 N·m" },
-        tuerca_suc:{ hex: "26 mm",  torque: "55 N·m" },
+        tuerca_liq:{ hex: '7/16"',  torque: "18 N·m" },
+        tuerca_suc:{ hex: '3/4"',  torque: "55 N·m" },
         largo_max: "20 m",
         nota: "El más común en Argentina. La succión sube a 1/2 pulgada respecto a los modelos chicos."
       },
@@ -1810,8 +1810,8 @@ ${d.fallas.map(f => `
         modelos:   "Equipo mediano",
         liquido:   { pulg: '1/4"',  mm: "6,35 mm",  pared: "0,80 mm" },
         succion:   { pulg: '1/2"',  mm: "12,70 mm", pared: "0,80 mm" },
-        tuerca_liq:{ hex: "17 mm",  torque: "18 N·m" },
-        tuerca_suc:{ hex: "26 mm",  torque: "55 N·m" },
+        tuerca_liq:{ hex: '7/16"',  torque: "18 N·m" },
+        tuerca_suc:{ hex: '3/4"',  torque: "55 N·m" },
         largo_max: "20 m",
         nota: "Misma cañería que 4500 FG. Verificar plaqueta — algunos modelos piden 5/8 pulgadas en succión."
       },
@@ -1821,8 +1821,8 @@ ${d.fallas.map(f => `
         modelos:   "Equipo mediano/grande",
         liquido:   { pulg: '3/8"',  mm: "9,52 mm",  pared: "0,80 mm" },
         succion:   { pulg: '5/8"',  mm: "15,88 mm", pared: "1,00 mm" },
-        tuerca_liq:{ hex: "22 mm",  torque: "35 N·m" },
-        tuerca_suc:{ hex: "29 mm",  torque: "65 N·m" },
+        tuerca_liq:{ hex: '5/8"',  torque: "35 N·m" },
+        tuerca_suc:{ hex: '3/4"',  torque: "65 N·m" },
         largo_max: "25 m",
         nota: "La línea de líquido sube a 3/8' y la succión a 5/8. Tuercas más grandes."
       },
@@ -1832,8 +1832,8 @@ ${d.fallas.map(f => `
         modelos:   "Equipo grande",
         liquido:   { pulg: '3/8"',  mm: "9,52 mm",  pared: "0,80 mm" },
         succion:   { pulg: '5/8"',  mm: "15,88 mm", pared: "1,00 mm" },
-        tuerca_liq:{ hex: "22 mm",  torque: "35 N·m" },
-        tuerca_suc:{ hex: "29 mm",  torque: "65 N·m" },
+        tuerca_liq:{ hex: '5/8"',  torque: "35 N·m" },
+        tuerca_suc:{ hex: '3/4"',  torque: "65 N·m" },
         largo_max: "25 m",
         nota: "Mismo diámetro que 6000 FG. Siempre verificar plaqueta del equipo."
       },
@@ -1843,13 +1843,24 @@ ${d.fallas.map(f => `
         modelos:   "Equipo grande / multisplit",
         liquido:   { pulg: '3/8"',  mm: "9,52 mm",  pared: "1,00 mm" },
         succion:   { pulg: '5/8"',  mm: "15,88 mm", pared: "1,00 mm" },
-        tuerca_liq:{ hex: "22 mm",  torque: "35 N·m" },
-        tuerca_suc:{ hex: "29 mm",  torque: "70 N·m" },
+        tuerca_liq:{ hex: '5/8"',  torque: "35 N·m" },
+        tuerca_suc:{ hex: '3/4"',  torque: "70 N·m" },
         largo_max: "30 m",
         nota: "Pared más gruesa (1mm) por la mayor presión de trabajo. Torque de succión más alto."
       }
     ];
 
+    const resumenHTML = `
+<div class="ft-info-badge">📏 Caños y tuercas por capacidad — Argentina</div>
+<div class="ft-card" style="margin-bottom:12px;">
+  ${tabla.map(r => `
+  <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(0,217,255,.12);">
+    <div><div style="font-weight:800;color:#fff;">${r.fg}</div><div style="font-size:12px;color:#8899aa;">${r.fg_btu}</div></div>
+    <div style="font-size:13px;"><span style="color:#00b4ff;font-weight:700;">Fino</span> ${r.liquido.pulg}<div style="font-size:12px;color:#8899aa;">tuerca ${r.tuerca_liq.hex}</div></div>
+    <div style="font-size:13px;"><span style="color:#ff9b42;font-weight:700;">Grueso</span> ${r.succion.pulg}<div style="font-size:12px;color:#8899aa;">tuerca ${r.tuerca_suc.hex}</div></div>
+  </div>`).join("")}
+  <div style="font-size:11px;color:#8899aa;margin-top:8px;">Fino = alta / líquido. Grueso = baja / gas. Valores de práctica común; confirmá con la plaqueta o el manual del fabricante.</div>
+</div>`;
     const cardsHTML = tabla.map(r => `
 <div class="can-card">
 
@@ -1944,28 +1955,42 @@ ${d.fallas.map(f => `
   <div class="can-ref-grid">
     <div class="can-ref-item">
       <span class="can-ref-pulg">1/4"</span>
-      <span class="can-ref-hex">Hex 17 mm</span>
+      <span class="can-ref-hex">Tuerca 7/16"</span>
       <span class="can-ref-torque">18 N·m</span>
       <span class="can-ref-uso">Líquido 2250–5500 FG</span>
     </div>
     <div class="can-ref-item">
       <span class="can-ref-pulg">3/8"</span>
-      <span class="can-ref-hex">Hex 22 mm</span>
+      <span class="can-ref-hex">Tuerca 5/8"</span>
       <span class="can-ref-torque">35 N·m</span>
       <span class="can-ref-uso">Suc. 2250–3000 FG / Líq. 6000–9000 FG</span>
     </div>
     <div class="can-ref-item">
       <span class="can-ref-pulg">1/2"</span>
-      <span class="can-ref-hex">Hex 26 mm</span>
+      <span class="can-ref-hex">Tuerca 3/4"</span>
       <span class="can-ref-torque">55 N·m</span>
       <span class="can-ref-uso">Succión 4500–5500 FG</span>
     </div>
     <div class="can-ref-item">
       <span class="can-ref-pulg">5/8"</span>
-      <span class="can-ref-hex">Hex 29 mm</span>
+      <span class="can-ref-hex">Tuerca 3/4"</span>
       <span class="can-ref-torque">65–70 N·m</span>
       <span class="can-ref-uso">Succión 6000–9000 FG</span>
     </div>
+  </div>
+</div>
+
+<!-- Caños estándar Argentina -->
+<div style="margin:12px 0;display:grid;gap:10px;">
+  <div class="can-card" style="border-left:4px solid #00b4ff;">
+    <div style="font-size:12px;letter-spacing:.5px;color:#00b4ff;font-weight:700;">CAÑO FINO · ALTA / LÍQUIDO</div>
+    <div style="font-size:26px;font-weight:800;color:#fff;margin-top:4px;">1/4"</div>
+    <div style="font-size:14px;color:#8899aa;">Lleva la tuerca de <strong style="color:#00d9ff;">7/16"</strong></div>
+  </div>
+  <div class="can-card" style="border-left:4px solid #ff9b42;">
+    <div style="font-size:12px;letter-spacing:.5px;color:#ff9b42;font-weight:700;">CAÑO GRUESO · BAJA / GAS</div>
+    <div style="font-size:26px;font-weight:800;color:#fff;margin-top:4px;">1/2"</div>
+    <div style="font-size:14px;color:#8899aa;">Lleva la tuerca de <strong style="color:#00d9ff;">3/4"</strong></div>
   </div>
 </div>
 
@@ -1977,6 +2002,7 @@ ${d.fallas.map(f => `
   </div>
 </div>
 
+${resumenHTML}
 ${cardsHTML}
 
 <!-- Nota final -->

@@ -1,6 +1,89 @@
 {
-  "actual": "1.9.13",
+  "actual": "1.9.18",
   "versiones": [
+    {
+      "version": "1.9.18",
+      "fecha": "11/11/2026",
+      "titulo": "Modo claro y oscuro",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Botón ☀️ / 🌙 en el inicio (y en Herramientas) para cambiar entre modo oscuro y modo claro. La app recuerda tu elección."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "En modo oscuro, las etiquetas de sección (Diagnóstico Pro, Favoritos) ahora se leen bien."
+        }
+      ]
+    },
+    {
+      "version": "1.9.17",
+      "fecha": "11/11/2026",
+      "titulo": "Inicio más limpio: favoritos",
+      "cambios": [
+        {
+          "tipo": "mejora",
+          "texto": "El inicio ya no tiene animaciones: se quitaron los manómetros, la bomba y el split animados."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "En el inicio, la sección Favoritos reemplaza a Herramientas y muestra tus herramientas marcadas con ★."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Utilidades salió del inicio. Vacío y carga, Seguridad, Ruidos, Errores, Historial y precios siguen disponibles desde Herramientas."
+        }
+      ]
+    },
+    {
+      "version": "1.9.16",
+      "fecha": "11/11/2026",
+      "titulo": "Herramientas organizadas por categoría",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Nueva pantalla Herramientas (botón 'Ver todas' en el inicio) con buscador, filtro Todas / Favoritas y categorías: Diagnóstico, Cálculos y Refrigerantes y seguridad."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Favoritas con estrella: quedan guardadas en el celular aunque cierres la app."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Etiqueta NUEVO en las herramientas recientes."
+        }
+      ]
+    },
+    {
+      "version": "1.9.15",
+      "fecha": "11/11/2026",
+      "titulo": "Caños y tuercas por capacidad",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Cañerías muestra un resumen por capacidad (9.000 a 36.000 BTU) con caño fino, caño grueso y tuerca de cada uno."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "La tuerca del caño de 5/8\" es 3/4\" (antes figuraba 13/16\")."
+        }
+      ]
+    },
+    {
+      "version": "1.9.14",
+      "fecha": "11/11/2026",
+      "titulo": "Caños: medidas estándar Argentina",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Cañerías muestra arriba las medidas estándar: caño fino 1/4\" (alta/líquido, tuerca 7/16\") y caño grueso 1/2\" (baja/gas, tuerca 3/4\")."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Las tuercas de la tabla y de la referencia rápida están en pulgadas (7/16\", 5/8\", 3/4\", 13/16\") en lugar de milímetros."
+        }
+      ]
+    },
     {
       "version": "1.9.13",
       "fecha": "11/11/2026",

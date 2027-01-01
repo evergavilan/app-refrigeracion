@@ -6344,3 +6344,59 @@ font-size:13px;
 .gas-decision-nota { margin-top: 10px; font-size: 11px; opacity: .6; }
 .gas-decision-reposo { margin-top: 12px; padding: 10px; border-radius: 10px; background: rgba(255,255,255,.04); display: grid; gap: 8px; }
 .gas-decision-check { display: flex !important; align-items: center; gap: 8px; }
+
+/* ===== Pantalla Herramientas ===== */
+.home-ver-todas { background:none; border:none; color:#00d9ff; font-weight:700; font-size:13px; padding:4px 0 8px; cursor:pointer; }
+.hf-wrap { padding: 16px 14px 40px; max-width: 520px; margin: 0 auto; }
+.hf-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.hf-volver { width:40px; height:40px; border-radius:50%; border:1px solid rgba(0,217,255,.35); background:rgba(0,217,255,.06); color:#fff; font-size:18px; cursor:pointer; flex-shrink:0; }
+.hf-h1 { font-size:20px; font-weight:800; color:#fff; }
+.hf-sub { font-size:12px; color:#8899aa; margin-top:2px; }
+.hf-buscar { width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(0,217,255,.3); background:#07111f; color:#fff; font-size:15px; box-sizing:border-box; margin-bottom:10px; }
+.hf-filtros { display:flex; gap:8px; margin-bottom:12px; }
+.hf-pill { padding:8px 14px; border-radius:999px; border:1px solid rgba(0,217,255,.3); background:transparent; color:#cfd8e3; font-size:13px; cursor:pointer; }
+.hf-pill.activo { background:rgba(0,217,255,.15); border-color:#00d9ff; color:#00d9ff; font-weight:700; }
+.hf-titulo { font-size:13px; font-weight:800; color:#8899aa; text-transform:uppercase; letter-spacing:.6px; margin:18px 0 8px; }
+.hf-item { display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.03); border:1px solid rgba(0,217,255,.14); border-radius:12px; margin-bottom:8px; }
+.hf-main { flex:1; display:flex; align-items:center; gap:12px; padding:12px; background:none; border:none; color:inherit; text-align:left; cursor:pointer; min-width:0; }
+.hf-ico { font-size:22px; width:30px; text-align:center; flex-shrink:0; }
+.hf-texto { display:flex; flex-direction:column; min-width:0; }
+.hf-nombre { font-size:15px; font-weight:700; color:#fff; }
+.hf-desc { font-size:12px; color:#8899aa; margin-top:2px; }
+.hf-nuevo { display:inline-block; font-size:10px; font-weight:800; background:rgba(0,217,255,.18); color:#00d9ff; border-radius:999px; padding:2px 7px; margin-left:6px; vertical-align:middle; }
+.hf-flecha { color:#00d9ff; font-size:20px; margin-left:auto; }
+.hf-star { width:44px; height:44px; background:none; border:none; color:#8899aa; font-size:22px; cursor:pointer; flex-shrink:0; }
+.hf-star.activo { color:#ffcc33; }
+.hf-vacio { text-align:center; color:#8899aa; padding:30px 10px; font-size:14px; }
+
+/* ===== Inicio sin animaciones ===== */
+body.pantalla-inicio *, body.pantalla-inicio *::before, body.pantalla-inicio *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.home-fav-wrap { margin: 6px 0 14px; }
+
+/* ===== Inicio sin animaciones ===== */
+body.pantalla-inicio *, body.pantalla-inicio *::before, body.pantalla-inicio *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.home-fav-wrap { margin: 6px 0 14px; }
+
+/* ===== Tema: botón y modo claro ===== */
+.btn-tema { width:40px; height:40px; border-radius:50%; border:1px solid rgba(0,217,255,.35); background:rgba(0,217,255,.08); font-size:18px; cursor:pointer; flex-shrink:0; }
+html.tema-claro { filter: invert(1) hue-rotate(180deg); background:#000; }
+html.tema-claro img, html.tema-claro svg { filter: invert(1) hue-rotate(180deg); }
+
+/* Etiquetas de sección: más visibles en oscuro */
+.home-section-label { color: #8ea3b8 !important; }
+
+
+
+
+
+
+
+
+
+.home-tema-row { display:flex; justify-content:flex-end; padding:4px 16px 0; }
