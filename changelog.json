@@ -1,6 +1,32 @@
 {
-  "actual": "1.9.18",
+  "actual": "1.9.20",
   "versiones": [
+    {
+      "version": "1.9.20",
+      "fecha": "11/11/2026",
+      "titulo": "Ley del +30: pantalla de datos renovada",
+      "cambios": [
+        {
+          "tipo": "mejora",
+          "texto": "La pantalla de la Ley del +30 tiene encabezado con ícono, campos con su unidad (°C y psi), foco visible y un botón de cálculo destacado."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Se ve bien en modo oscuro y en modo claro."
+        }
+      ]
+    },
+    {
+      "version": "1.9.19",
+      "fecha": "11/11/2026",
+      "titulo": "Catálogo A&P Refrigeración",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Nueva categoría Proveedores en Herramientas con el Catálogo A&P Refrigeración. Abre en una pestaña nueva y se puede marcar con ★ para verlo en Favoritos."
+        }
+      ]
+    },
     {
       "version": "1.9.18",
       "fecha": "11/11/2026",

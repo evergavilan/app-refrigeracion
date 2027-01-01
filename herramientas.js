@@ -32,6 +32,9 @@ const HerramientasMenu = {
       { ruta: "caneria",      icono: "🔧", nombre: "Cañerías", desc: "Caños y tuercas por capacidad", nuevo: true },
       { ruta: "presupuesto",  icono: "🧾", nombre: "Presupuesto", desc: "Armado de presupuesto" }
     ]},
+    { titulo: "Proveedores", items: [
+      { ruta: "ext-ayp", url: "https://www.refrigeracionayp.com/catalogo", icono: "🛒", nombre: "Catálogo A&P Refrigeración", desc: "Repuestos y kits de instalación", externo: true }
+    ]},
     { titulo: "Refrigerantes y seguridad", items: [
       { ruta: "gases",        icono: "⚗️", nombre: "Gases refrigerantes", desc: "Recargar o recuperar, según la mezcla", nuevo: true },
       { ruta: "vacio",        icono: "🔬", nombre: "Vacío y carga", desc: "Procedimiento paso a paso con timers" },
@@ -74,16 +77,22 @@ const HerramientasMenu = {
     })).filter(c => c.items.length > 0);
   },
 
+  // Abre una herramienta interna con el router, o un enlace externo en pestaña nueva
+  _abrir(b) {
+    if (b.dataset.url) window.open(b.dataset.url, "_blank", "noopener");
+    else Router.go(b.dataset.ir);
+  },
+
   _itemHTML(it, esFav) {
     return `
       <div class="hf-item" data-ruta="${it.ruta}">
-        <button class="hf-main" data-ir="${it.ruta}">
+        <button class="hf-main" data-ir="${it.ruta}" ${it.url ? `data-url="${it.url}"` : ""}>
           <span class="hf-ico">${it.icono}</span>
           <span class="hf-texto">
             <span class="hf-nombre">${it.nombre}${it.nuevo ? ' <span class="hf-nuevo">NUEVO</span>' : ""}</span>
             <span class="hf-desc">${it.desc}</span>
           </span>
-          <span class="hf-flecha">›</span>
+          <span class="hf-flecha">${it.url ? "↗" : "›"}</span>
         </button>
         <button class="hf-star ${esFav ? "activo" : ""}" data-fav="${it.ruta}" aria-label="Favorita">${esFav ? "★" : "☆"}</button>
       </div>`;
@@ -140,7 +149,7 @@ const HerramientasMenu = {
       el.innerHTML = items.map(it => this._itemHTML(it, true)).join("");
     }
     document.getElementById("homeIrHerramientas")?.addEventListener("click", () => Router.go("herramientas"));
-    el.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => Router.go(b.dataset.ir)));
+    el.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => this._abrir(b)));
     el.querySelectorAll("[data-fav]").forEach(b => b.addEventListener("click", e => {
       e.stopPropagation();
       this.toggleFavorito(b.dataset.fav);
@@ -163,7 +172,7 @@ const HerramientasMenu = {
     document.querySelectorAll("[data-filtro]").forEach(b =>
       b.addEventListener("click", () => { this.filtro = b.dataset.filtro; repintar(); }));
     document.querySelectorAll("[data-ir]").forEach(b =>
-      b.addEventListener("click", () => Router.go(b.dataset.ir)));
+      b.addEventListener("click", () => this._abrir(b)));
     document.querySelectorAll("[data-fav]").forEach(b =>
       b.addEventListener("click", e => {
         e.stopPropagation();

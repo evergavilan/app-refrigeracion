@@ -1443,7 +1443,7 @@ ${d.fallas.map(f => `
       const pintarFormula = () => {
         const gas = document.getElementById("mas30Gas").value;
         const F = LeyMas30.FORMULAS[gas];
-        document.getElementById("mas30Formula").innerHTML = F ? `Fórmula: <strong>${F.texto}</strong>` : "";
+        document.getElementById("mas30Formula").textContent = F ? F.texto : "";
       };
       const pintarTabla = () => {
         const gas = document.getElementById("mas30Gas").value;
@@ -2156,41 +2156,53 @@ ${cardsHTML}
   // ═══════════════════════════════════════════════
 
   renderMas30() {
+    const opciones = [
+      ["r22","R22 (antiguo)"],["r410a","R410A"],["r32","R32"],
+      ["r134a","R134a (auto / comercial)"],["r404a","R404A (baja temperatura)"]
+    ].map(([v,t]) => `<option value="${v}"${v==="r410a"?" selected":""}>${t}</option>`).join("");
     return `
-<div class="ft-info-badge">⚖️ Ley del +30 — referencia de succión en frío</div>
-
-<div class="ft-card">
-  <div class="ft-card-header"><span class="ft-card-title">Cálculo rápido de succión</span></div>
-  <div class="ft-form-group">
-    <label>🧊 Refrigerante</label>
-    <select id="mas30Gas" style="width:100%; padding:10px; background:#07111f; color:#00d9ff; border:1px solid #00d9ff; border-radius:6px;">
-      <option value="r22">R22 (antiguo)</option>
-      <option value="r410a" selected>R410A</option>
-      <option value="r32">R32</option>
-      <option value="r134a">R134a (auto / comercial)</option>
-      <option value="r404a">R404A (baja temperatura)</option>
-    </select>
+<div class="m30-wrap">
+  <div class="m30-head">
+    <div class="m30-ico">⚖️</div>
+    <div>
+      <div class="m30-titulo">Ley del +30</div>
+      <div class="m30-sub">Referencia de succión en frío</div>
+    </div>
   </div>
-  <div class="ft-form-group">
-    <label>🌡️ Temperatura ambiente (°C)</label>
-    <input type="number" id="mas30Temp" placeholder="ej: 30" min="0" max="50" style="width:100%; padding:10px; background:#07111f; color:#fff; border:1px solid #00d9ff; border-radius:6px;" />
-  </div>
-  <div class="ft-form-group">
-    <label>📊 Presión de succión medida (psi, válvula de baja)</label>
-    <input type="number" id="mas30PsiMedida" placeholder="ej: 118" style="width:100%; padding:10px; background:#07111f; color:#fff; border:1px solid #00d9ff; border-radius:6px;" />
-  </div>
-  <div id="mas30Formula" style="font-size:12px; color:#8899aa; margin-bottom:10px;"></div>
-  <button id="calcMas30" class="hvac-btn" style="width:100%; margin-top:6px;">⚖️ Calcular referencia</button>
-  <div id="mas30Result" style="margin-top:16px;"></div>
-</div>
 
-<div class="ft-card" style="margin-top:16px; background: rgba(0,217,255,0.05);">
-  <div class="ft-card-header"><span class="ft-card-title">📋 Referencia rápida (modo frío)</span></div>
-  <div id="mas30Tabla" style="font-size:13px; line-height:1.6;"></div>
-</div>
+  <div class="m30-card">
+    <div class="m30-campo">
+      <label class="m30-label" for="mas30Gas">🧊 Refrigerante</label>
+      <select id="mas30Gas" class="m30-input">${opciones}</select>
+    </div>
+    <div class="m30-fila">
+      <div class="m30-campo">
+        <label class="m30-label" for="mas30Temp">🌡️ Ambiente</label>
+        <div class="m30-unidad">
+          <input id="mas30Temp" class="m30-input" type="number" inputmode="decimal" step="0.5" placeholder="30" />
+          <span>°C</span>
+        </div>
+      </div>
+      <div class="m30-campo">
+        <label class="m30-label" for="mas30PsiMedida">📊 Succión medida</label>
+        <div class="m30-unidad">
+          <input id="mas30PsiMedida" class="m30-input" type="number" inputmode="decimal" step="1" placeholder="118" />
+          <span>psi</span>
+        </div>
+      </div>
+    </div>
+    <div class="m30-formula">Fórmula: <strong id="mas30Formula"></strong></div>
+    <button id="calcMas30" class="m30-btn">⚖️ Calcular referencia</button>
+    <div id="mas30Result"></div>
+  </div>
 
-<div style="font-size:12px; color:#8899aa; padding:8px 4px;">Solo para modo frío. En calor esta referencia no aplica. Es una referencia práctica: confirmá siempre con SH y SC.</div>
-`;
+  <div class="m30-card">
+    <div class="m30-seccion">📋 Referencia rápida</div>
+    <div id="mas30Tabla"></div>
+  </div>
+
+  <div class="m30-aviso">Solo para modo frío. En calor esta referencia no aplica. Es una referencia práctica: confirmá siempre con SH y SC.</div>
+</div>`;
   },
 
 };
