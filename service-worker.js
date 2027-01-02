@@ -3,10 +3,12 @@
 // SERVICE-WORKER.JS
 // =====================================================
 
-// Importar config.js para tener APP_CONFIG disponible en el SW scope
-importScripts("./config.js");
-
-const CACHE_NAME = `hvac-pro-${APP_CONFIG.version}`;
+// IMPORTANTE: la versión va acá, en este mismo archivo.
+// El navegador decide si hay actualización comparando este archivo;
+// si solo cambiara config.js (vía importScripts) no la detectaría.
+// Al subir versión, cambiar también APP_VERSION en config.js.
+const APP_VERSION = "1.9.22";
+const CACHE_NAME = `hvac-pro-${APP_VERSION}`;
 
 const FILES_TO_CACHE = [
 
@@ -102,6 +104,8 @@ const FILES_TO_CACHE = [
   "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
   "./gas-decision.js",
   "./herramientas.js",
+  "./pt-gases.js",
+  "./pt-tablas-extra.js",
   "./tema.js",
   "./icon-192.png",
   "./icon-512.png",

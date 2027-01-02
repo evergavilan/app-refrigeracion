@@ -72,6 +72,8 @@
 <script src="gas-decision.js" defer></script>
   <script src="tema.js" defer></script>
   <script src="herramientas.js" defer></script>
+  <script src="pt-gases.js" defer></script>
+  <script src="pt-tablas-extra.js" defer></script>
   <script src="funciones-tecnicas.js"         defer></script>
 <script src="split-refrigeracion-ref.js"    defer></script>
 <script src="split-electrica-ref.js"        defer></script>
@@ -115,17 +117,24 @@
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
+      // Si ya había una versión controlando la página, una versión nueva
+      // se aplica sola: recargar una sola vez al activarse.
+      var habiaVersion = !!navigator.serviceWorker.controller;
+      var recargando = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!habiaVersion || recargando) return;
+        recargando = true;
+        window.location.reload();
+      });
+
       navigator.serviceWorker
         .register("service-worker.js")
         .then(function (reg) {
-          console.log("✅ SW registrado, scope:", reg.scope);
-          // Notificar cuando hay nueva versión
-          navigator.serviceWorker.addEventListener("controllerchange", function () {
-            var btn = document.createElement("button");
-            btn.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 24px;border-radius:24px;background:#ff9b42;color:#fff;font-weight:800;border:none;cursor:pointer;font-size:14px;";
-            btn.textContent = "🔄 Nueva versión — tocá para actualizar";
-            btn.onclick = function () { window.location.reload(); };
-            document.body.appendChild(btn);
+          // Buscar versión nueva al abrir y cada vez que se vuelve a la app
+          function buscarActualizacion() { reg.update().catch(function () {}); }
+          buscarActualizacion();
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") buscarActualizacion();
           });
         })
         .catch(function (err) {

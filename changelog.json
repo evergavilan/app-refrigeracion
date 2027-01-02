@@ -1,6 +1,52 @@
 {
-  "actual": "1.9.20",
+  "actual": "1.9.22",
   "versiones": [
+    {
+      "version": "1.9.22",
+      "fecha": "11/11/2026",
+      "titulo": "Tabla P/T completa",
+      "cambios": [
+        {
+          "tipo": "nuevo",
+          "texto": "Tabla P/T con los 14 refrigerantes de la lista: grupo de seguridad, GWP, ODP y datos críticos."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Unidades: PSIG, PSIA, bar, kPa, MPa, kg/cm² y °C / °F. Los valores se convierten al instante."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Interruptor de rocío para las mezclas que tengan curva de rocío cargada."
+        },
+        {
+          "tipo": "mejora",
+          "texto": "Los gases sin tabla cargada lo indican en la lista y en la pantalla. No se muestran valores inventados."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Para cargar las tablas de los gases que faltan: tools/generar_tablas_pt.py (CoolProp)."
+        }
+      ]
+    },
+    {
+      "version": "1.9.21",
+      "fecha": "11/11/2026",
+      "titulo": "Actualizaciones automáticas y regla P/T",
+      "cambios": [
+        {
+          "tipo": "correccion",
+          "texto": "Las actualizaciones se aplican solas: la app se recarga cuando hay una versión nueva, sin tener que tocar ningún botón."
+        },
+        {
+          "tipo": "correccion",
+          "texto": "La app revisa si hay versión nueva cada vez que se abre o se vuelve a ella."
+        },
+        {
+          "tipo": "nuevo",
+          "texto": "Presión / temperatura ahora es una regla psi ↔ °C: elegís el gas, escribís la presión o la temperatura y ves el valor equivalente, con la fila resaltada."
+        }
+      ]
+    },
     {
       "version": "1.9.20",
       "fecha": "11/11/2026",

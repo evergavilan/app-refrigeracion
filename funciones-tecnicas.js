@@ -329,24 +329,225 @@ ${sub === 'aires' ? this.renderTempAires() : this.renderTempHeladeras()}`;
   // P/T
   // ═══════════════════════════════════════════════
 
+  // ═══════════════════════════════════════════════
+  // PRESIÓN / TEMPERATURA — regla psi(g) ↔ °C
+  // ═══════════════════════════════════════════════
+  // ═══════════════════════════════════════════════
+  // TABLA P/T — refrigerantes, unidades y regla
+  // Datos en pt-gases.js (PT_GASES, PT) y tablas en SHSCEngine / pt-tablas-extra.js
+  // ═══════════════════════════════════════════════
+  _ptGas() {
+    return PT_GASES.find(g => g.id === this.activePTGas) || PT_GASES[3];
+  },
+
+  _ptEstado() {
+    if (!this.ptEstado) this.ptEstado = { unidadP: "psig", unidadT: "c", rocio: false, psig: null };
+    return this.ptEstado;
+  },
+
   renderPT() {
-    const gas = this.activePTGas;
-    const labels = { r22:"R22", r410a:"R410A", r32:"R32", r134a:"R134a", r404a:"R404A" };
+    const g = this._ptGas();
+    const e = this._ptEstado();
+    const tabla = PT.tablaTipo(g.id);
+    const tieneRocio = PT.tieneRocio(g.id);
+    const chips = (grupo, actual, unidades) => Object.entries(unidades).map(([k, u]) =>
+      `<button class="ptx-chip${k === actual ? " activo" : ""}" data-${grupo}="${k}">${u.nombre}</button>`).join("");
+    const aviso = !tabla ? `
+      <div class="ptx-aviso">
+        <strong>Sin tabla P/T para ${g.nombre} todavía.</strong>
+        Se puede cargar con <em>tools/generar_tablas_pt.py</em>. Mientras tanto, solo se muestran sus datos de seguridad.
+      </div>` : "";
     return `
-<div class="ft-gas-selector">
-  ${Object.entries(labels).map(([k,v]) => `<button class="ft-gas-btn ${gas===k?'active':''}" data-gas="${k}">${v}</button>`).join("")}
-</div>
-<div class="ft-info-badge">📊 ${labels[gas]} — Presión de saturación</div>
-<div class="ft-table-wrapper">
-  <table class="ft-table">
-    <thead><tr><th>Temp °C</th><th>PSI</th><th>BAR</th></tr></thead>
-    <tbody>
-      ${(this.data?.pt[gas] || []).map(r => `
-      <tr><td>${r.temp}</td><td class="ft-psi">${r.psi}</td><td class="ft-bar">${r.bar}</td></tr>`).join("")}
-    </tbody>
-  </table>
+<div class="ptx-wrap">
+  <button class="ptx-gas" id="ptxGasBtn">
+    <span class="ptx-dot" style="background:${g.color}"></span>
+    <span class="ptx-gas-nombre">${g.nombre}</span>
+    <span class="ptx-chev">⌄</span>
+  </button>
+
+  <div class="ptx-toggles">
+    <label class="ptx-toggle ${tieneRocio ? "" : "off"}">
+      <span><strong>Rocío (dew)</strong><small>Vapor saturado · succión</small></span>
+      <input type="checkbox" id="ptxRocio" ${e.rocio ? "checked" : ""} ${tieneRocio ? "" : "disabled"} />
+    </label>
+  </div>
+
+  ${aviso}
+
+  <div class="ptx-main">
+    <div class="ptx-regla-card">
+      <div class="ptx-regla-head"><span id="ptxHeadP">${PT.UNIDADES_P[e.unidadP].nombre}</span><span id="ptxHeadT">${PT.UNIDADES_T[e.unidadT].nombre}</span></div>
+      <div class="ptx-regla" id="ptxRegla"></div>
+    </div>
+    <div class="ptx-lecturas">
+      <div class="ptx-card">
+        <input id="ptxP" class="ptx-num" type="number" inputmode="decimal" placeholder="—" />
+        <span class="ptx-unidad" id="ptxPU">${PT.UNIDADES_P[e.unidadP].nombre}</span>
+      </div>
+      <div class="ptx-card">
+        <input id="ptxT" class="ptx-num" type="number" inputmode="decimal" placeholder="—" />
+        <span class="ptx-unidad" id="ptxTU">${PT.UNIDADES_T[e.unidadT].nombre}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ptx-chips-fila">
+    <div class="ptx-chips">${chips("up", e.unidadP, PT.UNIDADES_P)}</div>
+    <div class="ptx-chips">${chips("ut", e.unidadT, PT.UNIDADES_T)}</div>
+  </div>
+
+  <div class="ptx-info" id="ptxInfo"></div>
 </div>`;
   },
+
+  // Ficha técnica del gas
+  _ptInfoHTML(g) {
+    const criticos = (typeof PT_EXTRA !== "undefined" && PT_EXTRA[g.id]?.criticos) || null;
+    const tc = g.tc ?? criticos?.tc ?? null;
+    const pc = g.pc ?? criticos?.pc_bar ?? null;
+    const fila = (k, v) => `<div class="ptx-fila-info"><span>${k}</span><strong>${v}</strong></div>`;
+    return [
+      fila("Grupo de seguridad (ASHRAE)", g.grupo),
+      fila("GWP (AR4)", g.gwp.toLocaleString("es-AR")),
+      fila("ODP", g.odp),
+      fila("Temperatura crítica", tc !== null ? `${tc.toFixed(2)} °C` : "Pendiente"),
+      fila("Presión crítica", pc !== null ? `${pc.toFixed(2)} bar (a)` : "Pendiente"),
+    ].join("");
+  },
+
+  bindPT() {
+    const e = this._ptEstado();
+    const g = this._ptGas();
+    const tipoS = () => (e.rocio ? "rocio" : "burbuja");
+    const tabla = PT.tablaTipo(g.id);
+    const tipo = e.rocio ? "rocio" : "burbuja";
+    const rango = tabla ? PT.rango(g.id, tipo) : null;
+    const el = id => document.getElementById(id);
+
+    // Datos de seguridad siempre visibles
+    el("ptxInfo").innerHTML = this._ptInfoHTML(g);
+
+    // Pintar regla y lecturas
+    const pintar = () => {
+      const ruta = el("ptxRegla");
+      if (!tabla || !rango) { ruta.innerHTML = `<div class="ptx-sinregla">Sin tabla</div>`; return; }
+      const uP = PT.UNIDADES_P[e.unidadP], uT = PT.UNIDADES_T[e.unidadT];
+        let filas = "", n = 0;
+      for (let p = Math.ceil(rango.min / 5) * 5; p <= rango.max; p += 5, n++) {
+        const t = PT.tDePsig(g.id, p, tipoS());
+        if (t === null) continue;
+        const mayor = n % 10 === 0;
+        const sel = e.psig !== null && Math.abs(p - e.psig) < 2.5;
+        const mostrarTxt = mayor || sel;
+        // En la fila activa se muestra la lectura exacta, no el escalón
+        const pv = sel ? uP.a(e.psig) : p;
+        const tv = sel ? (PT.tDePsig(g.id, e.psig, tipoS()) ?? t) : t;
+        filas += `<button class="ptx-fila${mayor ? " mayor" : ""}${sel ? " sel" : ""}" data-psig="${p}">
+          <span class="ptx-pv">${mostrarTxt ? uP.a(pv).toFixed(PT.decimales(e.unidadP)) : ""}</span>
+          <span class="ptx-tick"></span>
+          <span class="ptx-tv">${mostrarTxt ? uT.a(tv).toFixed(sel ? 1 : 0) : ""}</span>
+        </button>`;
+      }
+      ruta.innerHTML = filas;
+      ruta.querySelector(".ptx-fila.sel")?.scrollIntoView({ block: "center" });
+      ruta.querySelectorAll(".ptx-fila").forEach(b => b.addEventListener("click", () => {
+        fijarPsig(Number(b.dataset.psig));
+      }));
+    };
+
+    // Mostrar valores en las unidades elegidas
+    const mostrar = () => {
+      const uP = PT.UNIDADES_P[e.unidadP], uT = PT.UNIDADES_T[e.unidadT];
+      el("ptxHeadP").textContent = uP.nombre; el("ptxHeadT").textContent = uT.nombre;
+      el("ptxPU").textContent = uP.nombre; el("ptxTU").textContent = uT.nombre;
+      if (e.psig === null) { el("ptxP").value = ""; el("ptxT").value = ""; return; }
+      el("ptxP").value = uP.a(e.psig).toFixed(PT.decimales(e.unidadP));
+      const t = PT.tDePsig(g.id, e.psig, tipoS());
+      el("ptxT").value = t === null ? "" : uT.a(t).toFixed(1);
+    };
+
+
+    // Fijar presión (psig) y actualizar todo
+    const fijarPsig = (p) => { e.psig = p; mostrar(); pintar(); };
+
+    el("ptxP").addEventListener("input", () => {
+      const v = parseFloat(el("ptxP").value);
+      if (!isFinite(v)) { e.psig = null; mostrar(); pintar(); return; }
+      const p = PT.UNIDADES_P[e.unidadP].de(v);
+      e.psig = p;
+      const t = PT.tDePsig(g.id, p, tipoS());
+      el("ptxT").value = t === null ? "" : PT.UNIDADES_T[e.unidadT].a(t).toFixed(1);
+      el("ptxT").placeholder = t === null ? "fuera de tabla" : "—";
+      pintar();
+    });
+
+    el("ptxT").addEventListener("input", () => {
+      const v = parseFloat(el("ptxT").value);
+      if (!isFinite(v)) return;
+      const tc = PT.UNIDADES_T[e.unidadT].de(v);
+      const p = PT.psigDeT(g.id, tc, tipoS());
+      el("ptxP").placeholder = p === null ? "fuera de tabla" : "—";
+      if (p === null) { e.psig = null; el("ptxP").value = ""; pintar(); return; }
+      e.psig = p;
+      el("ptxP").value = PT.UNIDADES_P[e.unidadP].a(p).toFixed(PT.decimales(e.unidadP));
+      pintar();
+    });
+
+    document.querySelectorAll("[data-up]").forEach(b => b.addEventListener("click", () => {
+      e.unidadP = b.dataset.up; this.renderTab_ptRefresh();
+    }));
+    document.querySelectorAll("[data-ut]").forEach(b => b.addEventListener("click", () => {
+      e.unidadT = b.dataset.ut; this.renderTab_ptRefresh();
+    }));
+    el("ptxRocio")?.addEventListener("change", () => {
+      e.rocio = el("ptxRocio").checked; this.renderTab_ptRefresh();
+    });
+    el("ptxGasBtn").addEventListener("click", () => this._ptAbrirSelector());
+
+    mostrar();
+    pintar();
+  },
+
+  // Vuelve a dibujar la pantalla P/T conservando unidades y valor
+  renderTab_ptRefresh() {
+    const e = this._ptEstado();
+    const psig = e.psig;
+    const contenido = document.getElementById("ft-content");
+    if (!contenido) return;
+    contenido.innerHTML = this.renderPT();
+    this._ptEstado().psig = psig;
+    this.bindPT();
+  },
+
+  _ptAbrirSelector() {
+    const cerrar = () => document.getElementById("ptxModal")?.remove();
+    const items = PT_GASES.map(g => {
+      const tabla = PT.tablaTipo(g.id);
+      const act = g.id === this.activePTGas ? " activo" : "";
+      return `
+        <button class="ptx-item${act}" data-gas="${g.id}">
+          <span class="ptx-dot" style="background:${g.color}"></span>
+          <span class="ptx-item-txt"><strong>${g.nombre}</strong><small>${g.grupo} · GWP ${g.gwp.toLocaleString("es-AR")}</small></span>
+          <span class="ptx-badge ${tabla ? "ok" : "no"}">${tabla ? "Tabla" : "Sin tabla"}</span>
+        </button>`;
+    }).join("");
+    document.body.insertAdjacentHTML("beforeend", `
+      <div class="ptx-overlay" id="ptxModal">
+        <div class="ptx-sheet">
+          <div class="ptx-sheet-titulo">SELECCIONAR REFRIGERANTE</div>
+          ${items}
+        </div>
+      </div>`);
+    const modal = document.getElementById("ptxModal");
+    modal.addEventListener("click", ev => { if (ev.target === modal) cerrar(); });
+    modal.querySelectorAll("[data-gas]").forEach(b => b.addEventListener("click", () => {
+      this.activePTGas = b.dataset.gas;
+      this._ptEstado().psig = null;
+      cerrar();
+      this.renderTab_ptRefresh();
+    }));
+  },
+
 
   // ═══════════════════════════════════════════════
   // NTC — SENSORES
@@ -1498,13 +1699,7 @@ ${d.fallas.map(f => `
       pintarTabla();
     }
 
-    document.querySelectorAll(".ft-gas-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        this.activePTGas = btn.dataset.gas;
-        document.getElementById("ft-content").innerHTML = this.renderPT();
-        this.bindContentEvents();
-      });
-    });
+    if (document.getElementById("ptxGasBtn")) this.bindPT();
   },
 
   // ═══════════════════════════════════════════════

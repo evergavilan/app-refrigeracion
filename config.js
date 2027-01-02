@@ -5,7 +5,7 @@
 
 const APP_CONFIG = {
 
-  version: "1.9.20",
+  version: "1.9.22",
   name: "Ever PRO Argentina",
   debug: false,
 
